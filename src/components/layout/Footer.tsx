@@ -4,6 +4,8 @@ import { BUSINESS } from "@/data/business";
 import { coreServices, moreServices } from "@/data/services";
 import logoBadge from "@/assets/brand/logo-badge.svg";
 import HomeLink from "@/components/HomeLink";
+import GoogleIcon from "@/components/icons/GoogleIcon";
+import { Button } from "@/components/ui/button";
 
 const companyLinks = [
   { label: "About", path: "/about" },
@@ -78,18 +80,6 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
-              {/* Every page, for the customer who came back to the site to
-                  leave one. A plain <a>: /review is a redirect to Google in
-                  vercel.json (the QR card's link), not a page the router knows. */}
-              <li>
-                <a
-                  href="/review"
-                  data-analytics-where="footer"
-                  className="hover:text-primary transition-colors"
-                >
-                  Leave a review
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -141,6 +131,16 @@ const Footer = () => {
                 </a>
               </li>
             </ul>
+            {/* On every page, for the customer who comes back to the site to
+                leave one: a button, not one more line in a list of links.
+                A plain <a> because /review is a redirect to Google in
+                vercel.json (the QR card's link), not a page the router knows. */}
+            <Button asChild variant="outline" className="mt-7 w-full min-[360px]:w-auto">
+              <a href="/review" data-analytics-where="footer">
+                <GoogleIcon />
+                Leave a Google review
+              </a>
+            </Button>
           </div>
         </div>
 

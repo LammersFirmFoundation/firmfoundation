@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import HomeLink from "@/components/HomeLink";
+import GoogleIcon from "@/components/icons/GoogleIcon";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { Button } from "@/components/ui/button";
 import {
@@ -286,6 +287,17 @@ const Header = ({ transparent = false, brandInHero = false }: HeaderProps) => {
                     </Button>
                   </div>
                   <p className="mt-3 text-center font-serif text-lg text-foreground">{BUSINESS.phone}</p>
+                  {/* For the past customer who opens the menu looking for it.
+                      Quieter than the two ways in above, but always here.
+                      /review is the QR card's redirect to Google (vercel.json). */}
+                  <a
+                    href="/review"
+                    data-analytics-where="menu"
+                    className="mt-6 flex min-h-[48px] items-center justify-center gap-2 border-t border-border pt-4 text-sm font-semibold text-foreground underline decoration-foreground/25 underline-offset-[5px] hover:decoration-foreground"
+                  >
+                    <GoogleIcon className="h-4 w-4 shrink-0" />
+                    Leave a Google review
+                  </a>
                 </nav>
               </SheetContent>
             </Sheet>

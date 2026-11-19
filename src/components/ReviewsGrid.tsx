@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import FadeInView from "@/components/animations/FadeInView";
 import StarRating from "@/components/StarRating";
 import GoogleIcon from "@/components/icons/GoogleIcon";
+import { Button } from "@/components/ui/button";
 import type { Review } from "@/data/fallbackReviews";
 
 /**
@@ -116,16 +117,15 @@ const ReviewsGrid = ({
               plain <a>, never a router Link: the SPA has no /review route.
               Neutral wording on purpose: Google prohibits asking for positive
               reviews or a star count. */}
-          <span className="text-sm text-muted-foreground">
-            Worked with us?{" "}
-            <a
-              href="/review"
-              data-analytics-where="homepage"
-              className="font-semibold text-foreground underline decoration-foreground/25 underline-offset-[5px] hover:decoration-foreground"
-            >
-              Leave a review
+          {/* A real button with Google's G, pushed to the end of the row on a
+              desktop, so a returning customer finds it without reading: a
+              text link here was easy to miss (Will, 2026-11-19). */}
+          <Button asChild variant="outline" className="w-full min-[360px]:w-auto sm:ml-auto">
+            <a href="/review" data-analytics-where="homepage">
+              <GoogleIcon />
+              Leave a Google review
             </a>
-          </span>
+          </Button>
         </div>
       </FadeInView>
     </>
