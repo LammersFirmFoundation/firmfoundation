@@ -90,13 +90,18 @@ needs a connection to follow the link.
 Two practical notes:
 - **Turn screen brightness all the way up** before holding it out. That is the
   single biggest factor in whether it scans outdoors.
-- This one is mostly **white**, not charcoal like the printed card. That is
-  deliberate: a phone screen is emissive, so a white ground makes it far brighter
-  and easier to scan in sunlight. Same brand, different medium.
+- Both the phone image and the card front are green ink on cream paper, Josiah's
+  own colours, with the QR on a light ground: a phone screen is emissive, so a
+  light ground scans best in sunlight.
 
-Verified to still decode when captured at 300px wide, under simulated screen
-glare, and on a dimmed screen.
+**Rebuilt 2026-11-19 in the site's look** (Josiah's lockup and badge, cream and
+deep green, Archivo, Manrope, Besley). The August versions still had the old
+yellow-excavator logo on charcoal. Rebuild with
+`PLAYWRIGHT=<path to node_modules/playwright> node marketing/review-card/build.cjs`.
+The QR matrix itself was kept, so old and new cards point at the same link.
+The rebuilt phone image and card front were decoded with macOS Vision, also at
+300px wide: both read https://firmfoundationsc.com/review.
 
-If you reuse the QR anywhere else: keep it **dark on light** (never yellow on
-charcoal — inverted codes fail on a lot of phone cameras), keep the pale margin
-around it clear, and don't print it smaller than about 1 inch.
+If you reuse the QR anywhere else: keep it **dark on light** (inverted codes
+fail on a lot of phone cameras), keep the pale margin around it clear, and
+don't print it smaller than about 1 inch.
