@@ -78,6 +78,18 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
+              {/* Every page, for the customer who came back to the site to
+                  leave one. A plain <a>: /review is a redirect to Google in
+                  vercel.json (the QR card's link), not a page the router knows. */}
+              <li>
+                <a
+                  href="/review"
+                  data-analytics-where="footer"
+                  className="hover:text-primary transition-colors"
+                >
+                  Leave a review
+                </a>
+              </li>
             </ul>
           </div>
 

@@ -133,7 +133,7 @@ const Reviews = () => {
                   Full width on the narrowest phones: at 320px its fixed
                   padding left it a pixel wider than the column. */}
               <Button asChild size="lg" variant="outline" className="mt-7 w-full min-[360px]:w-auto">
-                <a href="/review">Leave a review on Google</a>
+                <a href="/review" data-analytics-where="reviews-page">Leave a review on Google</a>
               </Button>
             </div>
           </div>

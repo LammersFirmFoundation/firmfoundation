@@ -111,6 +111,21 @@ const ReviewsGrid = ({
             Read them all
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
+          {/* The ask for a review, beside the proof it adds to. /review is the
+              same redirect the printed QR card points at (vercel.json), so a
+              plain <a>, never a router Link: the SPA has no /review route.
+              Neutral wording on purpose: Google prohibits asking for positive
+              reviews or a star count. */}
+          <span className="text-sm text-muted-foreground">
+            Worked with us?{" "}
+            <a
+              href="/review"
+              data-analytics-where="homepage"
+              className="font-semibold text-foreground underline decoration-foreground/25 underline-offset-[5px] hover:decoration-foreground"
+            >
+              Leave a review
+            </a>
+          </span>
         </div>
       </FadeInView>
     </>

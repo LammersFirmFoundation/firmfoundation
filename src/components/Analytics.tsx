@@ -23,6 +23,10 @@ const Analytics = () => {
         track("phone_click", { where: link.dataset.analyticsWhere ?? "unknown" });
       } else if (href.startsWith("mailto:")) {
         track("email_click");
+      } else if (href === "/review") {
+        // Taps on a "Leave a review" link (the QR card's redirect to Google).
+        // One property, like phone_click: a second would force the paid tier.
+        track("review_click", { where: link.dataset.analyticsWhere ?? "unknown" });
       }
     };
 
