@@ -166,6 +166,25 @@ export const questionsByService: Record<string, QuoteQuestion[]> = {
       multi: true,
     },
   ],
+  "gravel-driveways": [
+    {
+      id: "job",
+      label: "What's the job?",
+      options: ["New driveway", "Fix an old one", "Shed pad", "Parking or equipment pad", "Not sure"],
+      multi: true,
+    },
+    {
+      id: "problem",
+      label: "If there's a drive now, what's wrong with it?",
+      options: ["Ruts or potholes", "It washes out", "Water sits on it", "The gravel's gone", "No drive there yet"],
+      multi: true,
+    },
+    {
+      id: "size",
+      label: "Roughly how long is it?",
+      options: ["A few car lengths", "House to the road", "Longer than that", "Just a pad", "Not sure"],
+    },
+  ],
   "forestry-mulching": [
     {
       id: "area",

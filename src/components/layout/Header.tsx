@@ -175,7 +175,7 @@ const Header = ({ transparent = false, brandInHero = false }: HeaderProps) => {
                             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                           </Link>
                         </NavigationMenu.Link>
-                        <span className="text-xs text-muted-foreground">+ trees, drainage, mulching</span>
+                        <span className="text-xs text-muted-foreground">+ trees, drainage, gravel drives</span>
                       </div>
                     </div>
                   </NavigationMenu.Content>

@@ -26,7 +26,7 @@ import type { PlateId } from "@/data/services";
  * - **Every number drawn is a published standard's, not ours**, and is cited
  *   where it is drawn: 6 in. of fall in the first 10 ft (IRC R401.3), a 4 in.
  *   minimum paver base (CMHA PAV-TEC-002), 2–3 in. of mulch (Clemson HGIC
- *   1052). Anything without a source is a label, never a dimension.
+ *   1052), 1/2 in. of driveway crown per foot (Gravel Roads manual, epa.gov). Anything without a source is a label, never a dimension.
  * - **Labels only when there's room.** At card size a 10px label renders at
  *   7px, so `compact` drops them and keeps the drawing.
  * - **One pass, never a loop.** Lines draw in once when scrolled into view and
@@ -1138,6 +1138,90 @@ function mulching(id: string): Drawing {
   };
 }
 
+/**
+ * A gravel drive, cut across: crowned stone over a compacted base, fabric under
+ * the base, and a shallow ditch either side for the water it sheds.
+ *
+ * The crown is the one number drawn: at least 1/2 in. per foot, about 4%, from
+ * "Gravel Roads: Maintenance and Design Manual", Section I (SD LTAP, on
+ * epa.gov). At that slope a true-scale crown would be a hair over the width of
+ * the line, so it is exaggerated, like the fall on the grading plate.
+ */
+function driveway(id: string): Drawing {
+  const X = 240; // centerline
+  const H = 112; // half the drive's width
+  const E = 158; // the drive's edge, and the grade either side
+  const RISE = 17;
+  const TOP = 11; // surface stone
+  const BASE = 34; // compacted base
+  const crown = (x: number) => E - RISE * (1 - Math.abs(x - X) / H);
+  const L0 = X - H;
+  const R0 = X + H;
+  /** An "A" shape at a given depth below the surface: the layers share the crown. */
+  const cap = (d: number) => `L${X} ${E - RISE + d} L${R0} ${E + d}`;
+  const surface = `M${L0} ${E} ${cap(0)}`;
+  const baseTop = `M${L0} ${E + TOP} ${cap(TOP)}`;
+  const subgrade = `M${L0} ${E + TOP + BASE} ${cap(TOP + BASE)}`;
+  // Shoulder, ditch, and the yard beyond, mirrored.
+  const left = `M0 ${E - 6} C18 ${E - 6} 26 ${E - 4} 38 ${E + 6} S58 ${E + 32} 72 ${E + 32} S96 ${E + 8} ${L0} ${E}`;
+  const right = `M480 ${E - 6} C462 ${E - 6} 454 ${E - 4} 442 ${E + 6} S422 ${E + 32} 408 ${E + 32} S384 ${E + 8} ${R0} ${E}`;
+  const base = aggregate(L0, R0, (x) => crown(x) + TOP, (x) => crown(x) + TOP + BASE, 97);
+  const stone = chips(L0 + 4, R0 - 4, (x) => crown(x) - 0.5, (x) => crown(x) + TOP, 150, 101, 2.4);
+
+  const r = rng(103);
+  let turf = "";
+  for (let x = 3; x < 28; x += 3 + r() * 1.8) {
+    turf += `M${f(x)} ${E - 6} l${f((r() - 0.5) * 2.4)} ${f(-(3 + r() * 3.5))}`;
+    turf += `M${f(480 - x)} ${E - 6} l${f((r() - 0.5) * 2.4)} ${f(-(3 + r() * 3.5))}`;
+  }
+
+  return {
+    art: (
+      <>
+        {/* Native soil: under both ditches and under the base. */}
+        <Fill
+          d={`${left} L${L0} ${E + TOP + BASE} ${cap(TOP + BASE)} L${R0} ${E} C384 ${E + 8} 394 ${E + 32} 408 ${E + 32} S430 ${E + 16} 442 ${E + 6} S462 ${E - 6} 480 ${E - 6} L480 300 L0 300 Z`}
+          fill={`url(#${id}-earth)`}
+          step={0}
+        />
+        <L d={left} tone="strong" step={0} w={1.4} />
+        <L d={right} tone="strong" step={0} w={1.4} />
+        <Grain d={turf} step={0.6} />
+
+        {/* The cut, the fabric laid in it, then the base in layers. */}
+        <L d={`M${L0} ${E} L${L0} ${E + TOP + BASE} ${cap(TOP + BASE)} L${R0} ${E}`} tone="strong" step={0.8} />
+        <D d={`M${L0 + 3} ${E + TOP + BASE - 3} L${X} ${E - RISE + TOP + BASE - 3} L${R0 - 3} ${E + TOP + BASE - 3}`} tone="accent" step={1.4} dash="4 3" />
+        {base.map((d, i) => (
+          <Grain key={i} d={d} step={1.8 + i * 0.08} w={0.75} />
+        ))}
+        <L d={baseTop} step={2.2} w={1} />
+        {stone.map((d, i) => (
+          <Grain key={i} d={d} step={2.6 + i * 0.08} w={1.1} className="text-foreground/65" />
+        ))}
+        <L d={surface} tone="accent" step={3} w={1.8} />
+
+        {/* A level line edge to edge, so the crown above it can be seen. */}
+        <D d={`M${L0} ${E} L${R0} ${E}`} tone="faint" step={3.2} dash="2 4" />
+
+        {/* Water runs off both sides and into the ditches. */}
+        <L d={arrow(X - 22, E - RISE - 12, X - 92, E - RISE - 1, 6)} tone="accent" step={3.8} w={1.3} />
+        <L d={arrow(X + 22, E - RISE - 12, X + 92, E - RISE - 1, 6)} tone="accent" step={3.8} w={1.3} />
+        <Fill d={`M57 ${E + 25} L87 ${E + 25} C82 ${E + 30} 78 ${E + 32} 72 ${E + 32} S62 ${E + 30} 57 ${E + 25} Z`} fill={`url(#${id}-water)`} step={4.2} />
+        <Fill d={`M423 ${E + 25} L393 ${E + 25} C398 ${E + 30} 402 ${E + 32} 408 ${E + 32} S418 ${E + 30} 423 ${E + 25} Z`} fill={`url(#${id}-water)`} step={4.2} />
+      </>
+    ),
+    notes: (
+      <>
+        <Note at={[X, E - RISE]} to={[X + 12, 96]}>CROWN · ½ IN. PER FT, AT LEAST</Note>
+        <Note at={[X - 60, f(crown(X - 60) + 5)]} to={[96, 118]} anchor="end">GRAVEL</Note>
+        <Note at={[72, E + 32]} to={[60, 228]}>SIDE DITCH</Note>
+        <Note at={[X + 44, f(crown(X + 44) + TOP + 18)]} to={[322, 234]}>COMPACTED BASE</Note>
+        <Note at={[X - 40, f(crown(X - 40) + TOP + BASE - 3)]} to={[X - 66, 264]}>FABRIC, WHERE THE GROUND IS SOFT</Note>
+      </>
+    ),
+  };
+}
+
 const drawings: Record<PlateId, (id: string) => Drawing> = {
   clearing,
   trees,
@@ -1147,6 +1231,7 @@ const drawings: Record<PlateId, (id: string) => Drawing> = {
   beds,
   pavers,
   mulching,
+  driveway,
 };
 
 /** What each drawing shows, for screen readers when the drawing carries meaning on its own. */
@@ -1167,6 +1252,8 @@ export const plateDescriptions: Record<PlateId, string> = {
     "Section drawing of a paver patio against a house: pavers with sand-swept joints on a thin layer of bedding sand, over a compacted aggregate base at least 4 inches thick, geotextile on the compacted subgrade, an edge restraint at the open end, and the surface falling away from the house.",
   mulching:
     "Section drawing of forestry mulching: flagged keeper trees left standing, underbrush ground in place by a mulching head into a layer of mulch left on the ground, stumps cut low with their roots left in the soil, and nothing hauled off.",
+  driveway:
+    "Section drawing across a gravel driveway: gravel over a compacted base, with fabric under the base where the ground is soft, the surface crowned at least half an inch per foot so water runs off both sides into shallow ditches.",
 };
 
 /** Title-block text for each plate. */
@@ -1179,6 +1266,7 @@ export const plateTitles: Record<PlateId, { view: string; caption: string }> = {
   beds: { view: "Section", caption: "Shrub & planting bed" },
   pavers: { view: "Section", caption: "Paver patio & base" },
   mulching: { view: "Section", caption: "Forestry mulching" },
+  driveway: { view: "Section", caption: "Gravel drive" },
 };
 
 interface ServicePlateProps {

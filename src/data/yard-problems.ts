@@ -332,8 +332,8 @@ export const yardProblems: YardProblem[] = [
       "Regrading the drive with a crown so water sheds to the sides, cutting drainage along it where needed, and prepping a proper base before any new stone goes down.",
     visit:
       "Where the water crosses, how deep the ruts run, and what is under the existing stone.",
-    serviceSlug: "excavation",
-    service: "Excavation & Grading",
+    serviceSlug: "gravel-driveways",
+    service: "Gravel Driveways & Pads",
     note: "My gravel driveway keeps rutting and washing out. It's roughly ",
   },
   {
@@ -347,8 +347,8 @@ export const yardProblems: YardProblem[] = [
       "Clearing and grading the footprint, building a compacted base, and setting the grade so water sheds off the pad rather than sitting under whatever goes on it.",
     visit:
       "The footprint and access for equipment, what the ground is like underneath, and where water moves across that part of the property.",
-    serviceSlug: "excavation",
-    service: "Excavation & Grading",
+    serviceSlug: "gravel-driveways",
+    service: "Gravel Driveways & Pads",
     note: "I need a level pad prepped. It's for ",
   },
   {
