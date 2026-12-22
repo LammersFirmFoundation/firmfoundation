@@ -101,10 +101,10 @@ const LandingPage = () => {
       <Header transparent brandInHero />
 
       <SEO
-        title="Excavation, Landscaping &amp; Hardscapes, Mount Pleasant | Firm Foundation"
+        title="Excavation &amp; Landscaping, Mount Pleasant &amp; Charleston | Firm Foundation"
         description="Excavation and grading with our own Cat 305 CR mini excavator in Mount Pleasant and Charleston, SC: site prep, pool digs, land clearing, plus landscaping and hardscapes."
         canonical="/"
-        keywords="excavation contractor Mount Pleasant SC, grading contractor Charleston SC, site prep, pool excavation, land clearing Charleston, landscaping Mount Pleasant, hardscapes Charleston, Lowcountry"
+        keywords="excavation company Mount Pleasant SC, grading company Charleston SC, site prep, pool excavation, land clearing Charleston, landscaping Mount Pleasant, hardscapes Charleston, Lowcountry"
         jsonLd={[localBusinessSchema, websiteSchema, workFilmSchema]}
       />
 

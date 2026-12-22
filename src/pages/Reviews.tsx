@@ -77,7 +77,7 @@ const Reviews = () => {
             1
           )} average from ${totalReviewCount} Google reviews.`}
           canonical="/reviews"
-          keywords="landscaping reviews Mount Pleasant SC, hardscape contractor reviews Charleston, excavation contractor reviews Mount Pleasant, Firm Foundation reviews"
+          keywords="landscaping reviews Mount Pleasant SC, hardscape reviews Charleston, excavation company reviews Mount Pleasant, Firm Foundation reviews"
           jsonLd={[
             {
               "@context": "https://schema.org",

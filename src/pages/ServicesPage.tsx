@@ -57,12 +57,12 @@ const ServicesPage = () => {
           title="Our Services, Mount Pleasant & Charleston SC | Firm Foundation"
           description="Excavation and grading, landscaping, hardscapes, pool and pond prep, and land clearing for homes and builders across Mount Pleasant and greater Charleston, SC."
           canonical="/services"
-          keywords="excavation Mount Pleasant SC, grading contractor Charleston SC, site prep, pool excavation, land clearing, landscaping Mount Pleasant SC, hardscapes Charleston SC, paver patio, retaining wall, sod installation, stump removal, drainage, forestry mulching"
+          keywords="excavation Mount Pleasant SC, grading company Charleston SC, site prep, pool excavation, land clearing, landscaping Mount Pleasant SC, hardscapes Charleston SC, paver patio, retaining wall, sod installation, stump removal, drainage, forestry mulching"
           jsonLd={[
             {
               "@context": "https://schema.org",
               "@type": "ItemList",
-              name: "Landscaping, Hardscape & Excavation Services",
+              name: "Excavation, Landscaping & Hardscape Services",
               itemListElement: services.map((service, index) => ({
                 "@type": "ListItem",
                 position: index + 1,

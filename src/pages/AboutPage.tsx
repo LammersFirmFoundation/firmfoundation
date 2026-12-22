@@ -41,9 +41,9 @@ const AboutPage = () => {
       <main id="main" className="flex-1 pt-24">
         <SEO
           title="About Firm Foundation | Mount Pleasant, SC"
-          description="A family-run landscaping, hardscape and excavation company based in Mount Pleasant, SC. Meet owner-operator Josiah Lammers and see how Firm Foundation works."
+          description="A family-run excavation, landscaping and hardscape company based in Mount Pleasant, SC. Meet owner-operator Josiah Lammers and see how Firm Foundation works."
           canonical="/about"
-          keywords="family owned landscaping Mount Pleasant SC, local hardscape contractor Charleston, excavation contractor Mount Pleasant, Josiah Lammers, about Firm Foundation"
+          keywords="family owned landscaping Mount Pleasant SC, local hardscape company Charleston, excavation company Mount Pleasant, Josiah Lammers, about Firm Foundation"
           jsonLd={[
             {
               "@context": "https://schema.org",

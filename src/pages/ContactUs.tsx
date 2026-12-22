@@ -286,7 +286,7 @@ const ContactUs = () => {
   /** The six tiles of step 1: the five core jobs, then the way out. */
   const jobOptions = [
     ...coreServices.map((s) => ({ key: s.slug, title: s.title, blurb: s.navBlurb })),
-    { key: OTHER, title: "Something else", blurb: "Trees, drainage, mulching, a build, or not sure" },
+    { key: OTHER, title: "Something else", blurb: "Trees, drainage, driveways, mulching, a build, or not sure" },
   ];
 
   return (
@@ -296,9 +296,9 @@ const ContactUs = () => {
       <main id="main" className="flex-1 pt-20 md:pt-24">
         <SEO
           title="Free Quote | Firm Foundation, Mount Pleasant SC"
-          description={`Free on-site quotes for landscaping, patios and walkways, grading, pool prep and land clearing in Mount Pleasant and Charleston, SC. Call ${BUSINESS.phone}.`}
+          description={`Free on-site quotes for excavation, grading, pool digs, land clearing, landscaping and patios in Mount Pleasant and Charleston, SC. Call ${BUSINESS.phone}.`}
           canonical="/contact"
-          keywords="landscaping quote Mount Pleasant SC, paver patio estimate Charleston, free estimate hardscapes, excavation quote Mount Pleasant, land clearing quote, drainage quote"
+          keywords="excavation quote Mount Pleasant, landscaping quote Mount Pleasant SC, paver patio estimate Charleston, free estimate hardscapes, land clearing quote, drainage quote"
           jsonLd={[
             {
               "@context": "https://schema.org",
