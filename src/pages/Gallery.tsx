@@ -51,7 +51,7 @@ type Project = {
    * the machine, much of it on another contractor's crew, shown as his
    * experience rather than as the company's jobs.
    */
-  group: "jobs" | "seat";
+  group: "jobs" | "machine" | "seat";
   title: string;
   category: string;
   /** The small line under the title. A place when we know it, otherwise what the picture is. */
@@ -128,11 +128,11 @@ const projects: Project[] = [
     width: 1024,
     height: 718,
   },
-  // Two stills from Josiah's film: Firm Foundation's own Cat 305 CR, so they
-  // belong here and not with the older machine photos below. He hasn't said
-  // where it was filmed, so they carry no place.
+  // Two stills from Josiah's film: Firm Foundation's own Cat 305 CR. He hasn't
+  // said where it was filmed or whether it was a customer's job, so they get a
+  // group of their own, not "Recent work in Mount Pleasant", and no place.
   {
-    group: "jobs",
+    group: "machine",
     title: "Josiah in the excavator",
     category: "Excavation",
     label: "Firm Foundation's own Cat 305 CR",
@@ -143,7 +143,7 @@ const projects: Project[] = [
     height: 1080,
   },
   {
-    group: "jobs",
+    group: "machine",
     title: "Clearing brush under the pines",
     category: "Land Clearing",
     label: "Firm Foundation's own Cat 305 CR",
@@ -223,6 +223,7 @@ const projects: Project[] = [
 ];
 
 const jobs = projects.filter((p) => p.group === "jobs");
+const machine = projects.filter((p) => p.group === "machine");
 const seat = projects.filter((p) => p.group === "seat");
 
 /**
@@ -379,8 +380,8 @@ const Gallery = () => {
               className="hero-rise max-w-md text-subtitle leading-relaxed text-muted-foreground lg:col-span-4 lg:pb-2"
               style={{ animationDelay: "160ms" }}
             >
-              Real jobs, photographed on site: Firm Foundation&rsquo;s
-              projects first, then Josiah&rsquo;s land-clearing experience.
+              Firm Foundation&rsquo;s own jobs first, then the excavator we run,
+              then Josiah&rsquo;s land-clearing experience.
             </p>
           </div>
         </section>
@@ -392,6 +393,15 @@ const Gallery = () => {
             zoom: nothing here is a link, so nothing should act like one. */}
         <Section className="pt-0 md:pt-0">
           <Plates list={jobs} first={0} heading="h2" />
+        </Section>
+
+        {/* ── The company's own machine, from Josiah's film ─────────────── */}
+        <Section className="pt-4 md:pt-8">
+          <SectionHeader
+            title="Our own excavator"
+            subtitle="Josiah running the Cat 305 CR mini excavator that Firm Foundation owns."
+          />
+          <Plates list={machine} first={jobs.length} heading="h3" />
         </Section>
 
         {/* ── Josiah's land-clearing experience ───────────────────────────
@@ -406,7 +416,7 @@ const Gallery = () => {
             title="Land-clearing experience"
             subtitle="Josiah has operated excavators and forestry mulchers on a land-clearing crew, clearing timber, removing stumps and mulching wooded tracts. He is the operator in each of these photos."
           />
-          <Plates list={seat} first={jobs.length} heading="h3" />
+          <Plates list={seat} first={jobs.length + machine.length} heading="h3" />
         </Section>
 
         <InstagramStrip posts={instagramPosts} />

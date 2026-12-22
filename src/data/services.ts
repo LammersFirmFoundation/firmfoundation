@@ -563,7 +563,7 @@ export const services: Service[] = [
     title: "Land Clearing",
     navBlurb: "Backyards, lots and fence lines, cleared and cleaned up",
     plate: "clearing",
-    pageTitle: "Lot & Land Clearing, Mount Pleasant & Charleston | Firm Foundation",
+    pageTitle: "Land & Lot Clearing, Mount Pleasant & Charleston | Firm Foundation",
     pageDescription:
       "Land clearing and lot clearing in Mount Pleasant and Charleston, SC. The good trees stay, stumps come out, and brush is hauled off or mulched in place.",
     pageKeywords:
@@ -792,7 +792,7 @@ export const services: Service[] = [
           // retention ponds"; golf course ponds "are managed by the golf club".
           name: "Daniel Island",
           detail:
-            "The island drains through a network of connected stormwater ponds, most of them kept up by the Property Owners' Association and the golf club. Landscaping, grading and drainage changes need the Architectural Review Board's approval before work starts, so leave time for that.",
+            "The island drains through a network of connected stormwater ponds, most of them kept up by the Property Owners' Association and the golf club. Landscaping changes need the Architectural Review Board's approval before work starts, and that can include a grading or drainage plan, so leave time for it.",
         },
         {
           // jamesislandsc.us/public-works/james-island-stormwater-and-drainage:
