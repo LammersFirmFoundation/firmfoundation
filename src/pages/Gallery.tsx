@@ -24,6 +24,12 @@ import stumpRootBallSet from "@/assets/services/stump-root-ball.jpg?w=640;1024;1
 import forestryMulching from "@/assets/gallery/forestry-mulching.jpg";
 import forestryMulchingSet from "@/assets/gallery/forestry-mulching.jpg?w=640;1024;1200&format=webp&quality=70&as=srcset";
 
+// Stills from Josiah's film of the company's own machine (2026-11-19).
+import filmMachine from "@/assets/work/machine-in-the-woods.jpg";
+import filmMachineSet from "@/assets/work/machine-in-the-woods.jpg?w=640;768;1024;1600&format=webp&quality=68&as=srcset";
+import filmClearing from "@/assets/work/clearing-brush.jpg";
+import filmClearingSet from "@/assets/work/clearing-brush.jpg?w=640;1024;1600&format=webp&quality=68&as=srcset";
+
 type Pair = NonNullable<Service["beforeAfter"]>;
 
 /**
@@ -121,6 +127,31 @@ const projects: Project[] = [
     alt: "A flagstone walkway set in pea gravel, curving through new sod beside a front porch, Mount Pleasant SC",
     width: 1024,
     height: 718,
+  },
+  // Two stills from Josiah's film: Firm Foundation's own Cat 305 CR, so they
+  // belong here and not with the older machine photos below. He hasn't said
+  // where it was filmed, so they carry no place.
+  {
+    group: "jobs",
+    title: "Josiah in the excavator",
+    category: "Excavation",
+    label: "Firm Foundation's own Cat 305 CR",
+    image: filmMachine,
+    srcSet: filmMachineSet,
+    alt: "Josiah in the cab of Firm Foundation's Cat 305 CR mini excavator, its arm raised, working among tall pines",
+    width: 1920,
+    height: 1080,
+  },
+  {
+    group: "jobs",
+    title: "Clearing brush under the pines",
+    category: "Land Clearing",
+    label: "Firm Foundation's own Cat 305 CR",
+    image: filmClearing,
+    srcSet: filmClearingSet,
+    alt: "Firm Foundation's Cat 305 CR mini excavator lifting brush and dirt out from under a stand of pines",
+    width: 1920,
+    height: 1080,
   },
   {
     group: "jobs",
@@ -310,7 +341,7 @@ const Gallery = () => {
       <main id="main" className="flex-1 pt-24">
         <SEO
           title="Project Gallery | Firm Foundation, Mount Pleasant"
-          description="Landscaping, hardscape and custom work from Firm Foundation in Mount Pleasant, SC, before and after, plus Josiah's land-clearing experience as an excavator operator."
+          description="Excavation, landscaping, hardscape and custom work from Firm Foundation in Mount Pleasant, SC, plus Josiah's land-clearing experience as an excavator operator."
           canonical="/gallery"
           keywords="landscaping before and after Mount Pleasant, flagstone walkway Charleston SC, landscape installation photos, excavation project photos, land clearing photos Charleston SC"
           jsonLd={[
