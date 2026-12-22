@@ -86,6 +86,9 @@ export const FilmPlayer = ({ still, frameClassName, sizes, eager }: FilmPlayerPr
         height={1080}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
+        // The largest thing on the Excavation page's first screen. Lowercase
+        // for the same reason as in HeroMosaic: React 18 warns on the camelCase prop.
+        {...(eager ? ({ fetchpriority: "high" } as Record<string, string>) : {})}
         style={{ objectPosition: still.position }}
         className="absolute inset-0 h-full w-full object-cover"
       />

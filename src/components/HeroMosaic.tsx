@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils";
 // Josiah's own film (2026-11-19): Josiah in Firm Foundation's new Cat 305 CR.
 // The still is the hero's first frame and its LCP; the cut ends on this frame.
 import filmStill from "@/assets/work/machine-in-the-woods.jpg";
-import filmStillSet from "@/assets/work/machine-in-the-woods.jpg?w=640;1024;1600&format=webp&quality=68&as=srcset";
+import filmStillSet from "@/assets/work/machine-in-the-woods.jpg?w=640;768;1024;1600&format=webp&quality=68&as=srcset";
 import landscaping from "@/assets/services/landscaping.jpg";
-import landscapingSet from "@/assets/services/landscaping.jpg?w=640;1024&format=webp&quality=68&as=srcset";
+import landscapingSet from "@/assets/services/landscaping.jpg?w=640;768;1024&format=webp&quality=68&as=srcset";
 import walkway from "@/assets/services/hardscapes.jpg";
-import walkwaySet from "@/assets/services/hardscapes.jpg?w=640;1024&format=webp&quality=68&as=srcset";
+import walkwaySet from "@/assets/services/hardscapes.jpg?w=640;768;1024&format=webp&quality=68&as=srcset";
 
 const CUT = "/video/hero-cut.mp4"; // 12.8 s, 1280x720, silent, 3.6 MB
 const CUT_SMALL = "/video/hero-cut-480.mp4"; // the same at 854x480, 2.0 MB, under 768px
