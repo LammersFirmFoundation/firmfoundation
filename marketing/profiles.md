@@ -25,46 +25,44 @@ things in and the outreach drafts is Will's private setup page (see hq,
 | Instagram | https://www.instagram.com/firmfoundation_sc (the old @firmfoundation_chs no longer exists) |
 | Google reviews link | https://firmfoundationsc.com/review |
 
-**Category:** search the platform's list for "Landscaper" or "Landscaping"
-and make that the main one, the same as Google. If it allows more, add the
-closest matches for excavation, tree service and hardscapes or paving. Pick
-only categories the platform actually offers.
+**Category:** make "Excavating contractor" (or the closest excavation
+category the platform has) the main one, the same as Google since 2026-11-19.
+Then add the closest matches for Landscaper, Paving contractor, Property
+maintenance and drainage where the platform allows more. Pick only categories
+it actually offers. This is a platform's own label: in our own sentences we say
+"company", not "contractor".
 
 **Never add:** licensing, insurance or bonding claims; prices; "LLC" or any
 other suffix the Google profile doesn't have.
 
 ## Descriptions, by length
 
-**On the Google profile since 2026-11-19 (excavation first, 719 characters).** Use this on any platform that takes 750 characters, and trim the ones below to match its lead when you next edit them. Primary category on Google is now **Excavating contractor** (Josiah, 2026-11-19), with Landscaper, Paving contractor and Property maintenance as additional.
-
-> Firm Foundation is a family-run excavation, landscaping and hardscape company in Mount Pleasant, SC, owned and run by Josiah Lammers. With our own Cat 305 CR mini excavator we do grading and site prep, pads and driveways, trenching, pool and pond digs, and land clearing. Then we build what goes on top: new beds, shrubs, trees and sod, paver patios, walkways and retaining walls. We also do tree and stump removal, drainage and forestry mulching, for homeowners, builders and pool companies. Josiah walks the job with you and gives you a straight price before anything starts. Serving Mount Pleasant, Charleston, Daniel Island, Isle of Palms, Sullivan's Island, West Ashley, James Island, Johns Island and Folly Beach.
-
-
-Use the longest one each field allows.
+Use the longest one each field allows. Every one leads with excavation, in the
+order of Josiah's card (reordered 2026-12-22; lengths counted by script).
 
 **Up to 101 characters** (Facebook bio). 97 characters:
 
-> Landscaping, hardscapes and excavation in Mount Pleasant and Charleston, SC. Free on-site quotes.
+> Excavation, landscaping and hardscapes in Mount Pleasant and Charleston, SC. Free on-site quotes.
 
-**Instagram name** (30 maximum, and it is searchable). 29 characters:
+**Instagram name** (30 maximum, and it is searchable). 28 characters:
 
-> Firm Foundation | Landscaping
+> Firm Foundation | Excavation
 
 **Instagram bio** (150 maximum). 133 characters:
 
-> Landscaping, hardscapes and excavation
+> Excavation, landscaping and hardscapes
 > Mount Pleasant and Charleston, SC
 > Owner-operated by Josiah Lammers
 > Free quotes: (843) 998-5593
 
 **Up to 250 characters** (Apple, Nextdoor intro, short fields). 249 characters:
 
-> Family-run landscaping, hardscape and excavation company in Mount Pleasant, SC. New landscapes, paver patios, walkways, retaining walls, grading, pool and pond prep, and land clearing. Owner Josiah Lammers walks every job and gives a straight price.
+> Family-run excavation, landscaping and hardscape company in Mount Pleasant, SC. Grading, site prep, pool and pond digs, land clearing, new landscapes, paver patios and retaining walls. Owner Josiah Lammers walks every job and gives a straight price.
 
 **Up to 750 characters** (Facebook About, Yelp, Bing, Nextdoor). The Google
-profile's description, word for word, 707 characters:
+profile's description since 2026-11-19, word for word, 719 characters:
 
-> Firm Foundation is a family-run landscaping, hardscape and excavation company in Mount Pleasant, SC, owned and run by Josiah Lammers. We install new landscapes (beds, shrubs and trees, sod, mulch and pine straw), build paver patios, flagstone and gravel walkways and retaining walls, and do the dirt work under them: grading, site prep, pool and pond prep, and land clearing for backyards and lots. We also handle tree and stump removal, drainage and forestry mulching. Josiah comes out, walks the job with you and gives you a straight price before anything starts. Serving Mount Pleasant, Charleston, Daniel Island, Isle of Palms, Sullivan's Island, West Ashley, James Island, Johns Island and Folly Beach.
+> Firm Foundation is a family-run excavation, landscaping and hardscape company in Mount Pleasant, SC, owned and run by Josiah Lammers. With our own Cat 305 CR mini excavator we do grading and site prep, pads and driveways, trenching, pool and pond digs, and land clearing. Then we build what goes on top: new beds, shrubs, trees and sod, paver patios, walkways and retaining walls. We also do tree and stump removal, drainage and forestry mulching, for homeowners, builders and pool companies. Josiah walks the job with you and gives you a straight price before anything starts. Serving Mount Pleasant, Charleston, Daniel Island, Isle of Palms, Sullivan's Island, West Ashley, James Island, Johns Island and Folly Beach.
 
 ## Services list (where a platform asks for them)
 
