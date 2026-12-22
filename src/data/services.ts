@@ -497,7 +497,7 @@ export const services: Service[] = [
     pageKeywords:
       "pool site prep Charleston SC, pool excavation Mount Pleasant, pool dig, pool backfill and grading, pond digging Charleston SC, pond excavation Lowcountry, spoils haul-off, backyard pond",
     summary:
-      "Pool excavation and pond digging, start to finish: a way in, the footprint cleared, the hole dug to your builder's layout, the spoils hauled off, and the backfill and final grade after.",
+      "Pool excavation and pond digging: a way in, the footprint cleared, the hole dug to your builder's layout, the spoils hauled off, and the backfill and final grade after.",
     description1:
       "A pool starts as a hole in the ground and a lot of dirt that has to go somewhere. We handle the ground work around it: clearing the way in and the footprint, digging to the builder's layout, getting the spoils off the property, and coming back for backfill and final grade once the shell is in.",
     description2:
@@ -657,21 +657,21 @@ export const services: Service[] = [
     imageSrcSet: stumpRootBallSet,
     alt: "From Josiah's seat: an excavator bucket lifting a stump out of the ground with its whole root ball, a second excavator working behind it",
     imageCaption: "Josiah removing a stump with its full root ball.",
-    pageTitle: "Tree & Stump Removal, Root Grubbing, Mount Pleasant | Firm Foundation",
+    pageTitle: "Tree & Stump Removal, Mount Pleasant & Charleston | Firm Foundation",
     pageDescription:
       "Tree and stump removal in Mount Pleasant and Charleston, SC: stumps ground down, or pulled root ball and all with an excavator. Storm cleanup and haul-off too.",
     pageKeywords:
-      "tree removal Mount Pleasant SC, stump removal Charleston SC, stump grinding, stump pulling, root grubbing, root ball removal, storm cleanup, fallen tree removal, Lowcountry tree removal",
+      "tree removal Mount Pleasant SC, stump removal Charleston SC, stump grinding, stump pulling, root ball removal, storm cleanup, fallen tree removal, Lowcountry tree removal",
     summary:
       "Tree and stump removal, cleanup included: trees taken down, stumps ground below the surface or pulled out root ball and all, and every limb hauled off.",
     description1:
       "A tree that has to come out is rarely standing somewhere convenient. It leans toward the house, it's over the fence, or it came down in the last storm. We take it down, clean up every limb, and deal with the stump properly instead of leaving a trip hazard behind.",
     description2:
-      "Because we run an excavator, a stump doesn't have to stop at grinding. Where the ground will be dug, built on or regraded, we pull the stump, grub out the roots with it, and backfill the hole so it doesn't sink later.",
+      "Because we run an excavator, a stump doesn't have to stop at grinding. Where the ground will be dug, built on or regraded, we pull the stump and root ball out entirely and backfill the hole so it doesn't sink later.",
     items: [
       { label: "Tree Removal", detail: "Unwanted, dead, leaning or storm-damaged trees taken down and cleaned up" },
       { label: "Stump Grinding", detail: "Ground below the surface so you can plant, sod or mow over it" },
-      { label: "Stump Pulling & Root Grubbing", detail: "The stump and its root ball out entirely, with the excavator, where the ground will be dug or built on" },
+      { label: "Stump & Root-Ball Removal", detail: "Stumps and root balls pulled out with the excavator where the ground will be dug or built on" },
       { label: "Storm Cleanup", detail: "Downed trees and limbs cut up and cleared after a blow" },
       { label: "Limb Removal", detail: "Limbs off the roof and back from the house, deadwood out" },
       { label: "Haul-Off", detail: "Logs, limbs and grindings loaded out and gone" },
@@ -783,13 +783,16 @@ export const services: Service[] = [
           // "Landscaping Modifications: Attach Landscape plan indicating
           // placement and type of alterations." "Work should not begin until
           // the application has received approval from the ARB."
+          // Grading: DICA Design Guidelines 2026, Site Clearing, Grading and
+          // Drainage, "A Grading Plan will be required by a South Carolina
+          // licensed Landscape Architect or Engineer."
           // Ponds: dicommunity.org/announcements/only-rain-down-the-drain/, "all
           // of DI's 40+ ponds"; thedanielislandnews.com/stories/beauty-recreation-stormwater-management,10410
           // (POA staff, 2023): "all of these interconnected stormwater
           // retention ponds"; golf course ponds "are managed by the golf club".
           name: "Daniel Island",
           detail:
-            "The island drains through a network of connected stormwater ponds, kept up by the Property Owners' Association and the golf club. Landscaping changes need the Architectural Review Board's approval before work starts, with a plan attached, so leave time for that.",
+            "The island drains through a network of connected stormwater ponds, most of them kept up by the Property Owners' Association and the golf club. Landscaping, grading and drainage changes need the Architectural Review Board's approval before work starts, so leave time for that.",
         },
         {
           // jamesislandsc.us/public-works/james-island-stormwater-and-drainage:
@@ -802,13 +805,14 @@ export const services: Service[] = [
         },
         {
           // charleston-sc.gov/DocumentCenter/View/24057 (Dutch Dialogues
-          // Colloquium summary, July 2019): "The island is reliant upon
+          // Colloquium summary, July 2019; "the City of Charleston and the
+          // Historic Charleston Foundation hosted"): "The island is reliant upon
           // historic and poorly-maintained overland drainage infrastructure";
           // "newer development within the Boundary is occurring in low-lying
           // areas."
           name: "Johns Island",
           detail:
-            "A 2019 report published by the City of Charleston says the island relies on old, poorly maintained surface drainage, and that newer building is going into low-lying areas. A yard drain is only as good as the ditch it empties into, so that gets looked at first.",
+            "A 2019 workshop report from the City of Charleston and the Historic Charleston Foundation said the island relied on old, poorly maintained surface drainage, and that newer building inside the growth boundary was going into low-lying areas. A yard drain is only as good as the ditch it empties into, so that gets looked at first.",
         },
         {
           // charleston-sc.gov/DocumentCenter/View/39854 (Stormwater Design
@@ -849,13 +853,17 @@ export const services: Service[] = [
           "Clemson Extension's guidance is a 1 percent slope along the trench, which is about a foot of fall for every 100 feet of run. The depth follows from that. You start at the lowest place the water can leave and work back uphill to the wet spot, so the outlet sets the depth, not a standard number. On flat ground a long run uses up its fall quickly, and that gets checked before anything is dug.",
       },
       {
-        // phrc.psu.edu/assets/docs/Publications/Dry-Well-Design.pdf: "The dry
+        // charleston-sc.gov/DocumentCenter/View/39854 (Stormwater Design
+        // Standards Manual, September 2025): "The bottom of the infiltration
+        // practice shall be at least 0.5 feet above the seasonal high water
+        // table". The 2 feet and the cover: Penn State's housing research
+        // center, phrc.psu.edu/assets/docs/Publications/Dry-Well-Design.pdf: "The dry
         // well bottom should be 2 feet above the seasonally high water table
         // or bedrock, and the top should be approximately 1-foot below the
         // ground surface." Read 2026-12-21.
         question: "French drain, swale or dry well: which one does my yard need?",
         answer:
-          "A swale moves water that runs across the top of the ground, so it's the first choice where there's room and some fall. A French drain picks up water that soaks in and sits, and carries it to an outlet. A dry well holds water underground until it soaks away, and that's the hard one here. Penn State's housing research center says the bottom should sit at least 2 feet above the seasonal high water table, with about a foot of cover on top. Where the water is only a foot or two down, there's no room for one.",
+          "A swale moves water that runs across the top of the ground, so it's the first choice where there's room and some fall. A French drain picks up water that soaks in and sits, and carries it to an outlet. A dry well holds water underground until it soaks away, and that's the hard one here. The bottom has to stay above the seasonal high water table. The City of Charleston's stormwater manual asks for at least half a foot of separation for infiltration systems, and some guides call for 2 feet. Add about a foot of cover on top, and where the water is only a foot or two down there's little or no room for one.",
       },
       {
         // Easements: tompsc.com/faq.aspx?TID=42, "Perhaps you want to install a
@@ -865,13 +873,17 @@ export const services: Service[] = [
         // approved!" Grading permit: tompsc.com/1555, "clearing and grading
         // activities that disturb or alter land on a single family parcel must
         // have a stormwater management and tree preservation permit prior to
-        // doing so." City visits: charleston-sc.gov/DocumentCenter/View/28736,
-        // "The City of Charleston will make site visits to provide one-on-one
-        // advice to a property owner regarding flooding and drainage issues on
-        // private property." Desk number: charleston-sc.gov/1996. Read 2026-12-21.
+        // doing so." City Permit Center: charleston-sc.gov/
+        // DocumentCenter/View/32626 (2022 flood guide), "Always check and
+        // fulfill permitting requirements with the Permit Center ... before you
+        // build on, alter, fill or re-grade any portion of your property and/or
+        // within any easement". Visits and
+        // the number: charleston-sc.gov/2351, "Contact us if you would like
+        // one-on-one assistance with flood mitigation options, including
+        // stormwater drainage site visits". Read 2026-12-22.
         question: "Do I need a permit for a French drain, and where can it empty?",
         answer:
-          "Ask before you dig, because it depends on the outlet. In Mount Pleasant, adding a drain connection or piping a ditch in a drainage easement takes a plan and an encroachment permit application to the Town's Stormwater Division, and the Town says not every change can be approved. Clearing and grading a single-family lot needs its stormwater management and tree preservation permit too. In the City of Charleston, staff will come out and advise on drainage problems on private property; the Citizen Service Desk is (843) 724-7311.",
+          "Ask before you dig, because it depends on the outlet. In Mount Pleasant, adding a drain connection or piping a ditch in a drainage easement takes a plan and an encroachment permit application to the Town's Stormwater Division, and the Town says not every change can be approved. Clearing and grading a single-family lot needs its stormwater management and tree preservation permit too. In the City of Charleston, check with the Permit Center before you regrade, fill or work in an easement. The City also offers drainage site visits; Floodplain Management is at (843) 579-6481.",
       },
       {
         question: "Why do French drains fail here?",
@@ -898,11 +910,11 @@ export const services: Service[] = [
     related: ["drainage"],
     pageTitle: "Gravel Driveways, Mount Pleasant & Charleston | Firm Foundation",
     pageDescription:
-      "Gravel driveways built, regraded and rebuilt in Mount Pleasant and Charleston, SC, on a compacted base with a crown that sheds water. Shed and parking pads too.",
+      "We build and regrade gravel driveways in Mount Pleasant and Charleston, SC, on a compacted base with a crown that sheds water. Shed and parking pads too.",
     pageKeywords:
       "gravel driveway Charleston SC, gravel driveway Mount Pleasant SC, gravel driveway grading, regrade gravel driveway, driveway washing out, driveway culvert, shed pad, gravel parking pad",
     summary:
-      "New gravel driveways, old ones regraded or rebuilt, and pads for sheds, parking and equipment, in Mount Pleasant and across greater Charleston. Compacted underneath, and shaped so water runs off.",
+      "We build and regrade gravel driveways in Mount Pleasant and across greater Charleston, and level pads for sheds, parking and equipment. Compacted underneath, and shaped so water runs off.",
     description1:
       "A gravel drive fails from underneath. Stone spread over soft ground sinks into it, and a flat drive holds water until the tires turn it into ruts. So the work that counts happens before the gravel shows up: cutting down to firm ground, building a compacted base, and shaping a crown so water runs off to the sides.",
     description2:
@@ -910,12 +922,12 @@ export const services: Service[] = [
     items: [
       { label: "New Gravel Driveways", detail: "Cut to firm ground, then base and stone, compacted as it goes in" },
       { label: "Regrading Old Drives", detail: "Ruts and potholes cut out, the crown put back, fresh stone on top" },
-      { label: "Fabric Over Soft Ground", detail: "A layer between the dirt and the base where the ground won't hold stone" },
+      { label: "Soft Ground", detail: "Fabric can go under the base where the ground won't hold stone" },
       { label: "Crown & Side Ditches", detail: "High in the middle, with somewhere at the edges for the water to go" },
-      { label: "Driveway Culverts", detail: "Pipe cleared or set where the drive crosses a ditch" },
+      { label: "Driveway Culverts", detail: "Pipe cleared or set where the drive crosses a ditch on your property" },
       { label: "Shed Pads", detail: "Level and compacted, set so water sheds off instead of sitting under the floor" },
-      { label: "Parking & Equipment Pads", detail: "A firm place for a trailer, a boat or a truck" },
-      { label: "Haul-Off", detail: "The soil and old stone that come out, loaded and gone" },
+      { label: "Equipment & Parking Pads", detail: "A firm, level place to park" },
+      { label: "Haul-Off", detail: "Spoils loaded and gone" },
     ],
     approaches: {
       title: "Regrade it,",
@@ -930,7 +942,7 @@ export const services: Service[] = [
         {
           name: "Rebuild",
           detail:
-            "The soft ground comes out, fabric goes down where the soil needs it, and the base is built back up in compacted layers before any stone goes on.",
+            "The soft ground comes out and the base is built back up in compacted layers before any stone goes on. Fabric can go under it where the soil won't hold stone.",
           bestFor: "Drives that rut again soon after new gravel goes down",
         },
       ],
@@ -947,20 +959,30 @@ export const services: Service[] = [
           // portion within the right-of-way of state highways ... The driveway
           // must access an existing, developed residential property or property
           // that is being developed for the personal use of the owner".
-          // "The surface should be an all-weather concrete or asphalt surface."
+          // "at locations where access does not constitute hazardous
+          // conditions." "The difference in cost for installation requests in
+          // excess of the standard driveway may be at the expense of the
+          // requesting property owner". "The surface should be an all-weather
+          // concrete or asphalt surface." Asking for one: scdot.org/
+          // scdotcontactus/customerservice-faq.html, "residential property
+          // owners may submit a request for a new driveway apron by contacting
+          // their local SCDOT Office."
           name: "A state road",
           detail:
-            "SCDOT permits and builds the part in its right-of-way itself, at its own expense: one standard driveway to a home, or to a lot you're building on for yourself. It's paved in concrete or asphalt, and the gravel starts behind it.",
+            "For a home, or a lot you're building on for yourself, SCDOT generally builds one standard driveway across its right-of-way at its own expense, where the location is safe. You request it from the local SCDOT office. It's paved in concrete or asphalt, and extra width can cost you. The gravel starts behind it.",
         },
         {
           // tompsc.com/FAQ.aspx?QID=132: "You do not need a permit to
           // replace/repair residential driveways. However, in the event a
           // homeowner wishes to extend or build a new driveway over an easement
           // or right of way, the Town requires the homeowner to obtain an
-          // Encroachment Permit."
+          // Encroachment Permit." The lot itself: tompsc.com/583, "if you
+          // intend to clear a site, install fill, or regrade an existing site,
+          // you must first submit plans and secure a permit" (floodplain), and
+          // Zoning Code §156.1171.
           name: "Mount Pleasant",
           detail:
-            "Repairing or replacing the driveway you have doesn't need a permit. Extending it, or building a new one, over an easement or right-of-way takes an Encroachment Permit from the Town.",
+            "The Town doesn't require a permit to repair or replace an existing residential driveway. Extending one, or building a new one, over an easement or right-of-way takes a Town Encroachment Permit, and a state road can need SCDOT's too. Digging, filling or regrading the lot can need its own permits, so ask first.",
         },
         {
           // Charleston County Permitting Standards and Procedures Manual
@@ -981,7 +1003,7 @@ export const services: Service[] = [
           // before the Engineering Permit may be issued."
           name: "City of Charleston",
           detail:
-            "Any part of a driveway in the right-of-way has to be broom-finished concrete. Another material, gravel included, takes an Encroachment Agreement from the City before its Engineering Permit.",
+            "Any part of a driveway in the City's right-of-way has to be standard broom-finished concrete, and the City has its own rules on who can do that work. Any other material needs an Encroachment Agreement before the City will issue its Engineering Permit.",
         },
       ],
     },
@@ -1012,20 +1034,20 @@ export const services: Service[] = [
         // of fine soils up into the new 'clean' gravel base layer". Read 2026-12-22.
         question: "Do I need fabric under a gravel driveway?",
         answer:
-          "Over soft or wet ground, it's worth having. Maine's environmental agency explains it well in its gravel road manual: fabric under the base separates the stone from the fine, poorly drained soil below, and keeps that soil from working its way up into it. On firm ground that drains, a compacted base may be all the drive needs.",
+          "Over soft or wet ground, it's worth having. Maine's environmental agency explains it well in its gravel road manual: fabric under the base separates the stone from the fine, poorly drained soil below, and helps keep that soil from working its way up into it. On firm ground that drains, a compacted base may be all the drive needs.",
       },
       {
         // Same manual: "The grader should cut to the full depth of the
         // potholes. Otherwise, they will tend to reform very quickly."
         question: "Can you just put new gravel on an old driveway?",
         answer:
-          "Only once the drive has been reshaped. New stone poured over ruts and potholes settles into the same low spots. Maine's gravel road manual says to cut to the full depth of the potholes when regrading, because otherwise they come back very quickly. If the ground under the drive has gone soft, it needs rebuilding, not topping up.",
+          "Only once the drive has been reshaped. New stone poured over ruts and potholes settles into the same low spots. Maine's gravel road manual says to cut to the full depth of the potholes when regrading, because otherwise they tend to come back quickly. If the ground under the drive has gone soft, it needs rebuilding, not topping up.",
       },
       {
         // tompsc.com/1555 (quoted at the drainage permit FAQ). Read 2026-12-21.
         question: "Do I need a permit for a gravel driveway?",
         answer:
-          "Usually for the part that meets a public road, and sometimes for the ground work itself. The state, the county and each town set the rules for their own roads. In Mount Pleasant, clearing or grading a single-family lot also needs the Town's stormwater management and tree preservation permit before the work starts. An HOA can have its own say on top of that.",
+          "Usually for the part that meets a public road, and sometimes for the ground work itself. The state, the county and each town set the rules for their own roads. In Mount Pleasant, clearing or grading a single-family lot also needs the Town's stormwater management and tree preservation permit before the work starts, and excavating or filling it can need a zoning permit as well (Zoning Code §156.1171). An HOA can have its own say on top of that.",
       },
     ],
   },
