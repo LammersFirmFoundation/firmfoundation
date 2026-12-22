@@ -44,6 +44,8 @@ export type GuideSection =
       then?: string[];
       /** Slug of another guide this section points on to. */
       see?: string;
+      /** The service page that does this work, linked in words that say what it is. */
+      service?: { slug: string; label: string };
     }
   /** A service FAQ, rendered with its question as the heading. Single source: services.ts. */
   | { kind: "faq"; question: string }
@@ -303,6 +305,7 @@ export const guides: Guide[] = [
           "Clear with a tracked excavator, working around the keeper trees' roots rather than driving over them.",
           "Haul the debris off and knock down the ruts and root holes, so the ground is ready for whatever comes next. Where the ground will stay natural, the brush can be mulched in place instead.",
         ],
+        service: { slug: "excavation", label: "Site prep and grading after the clearing" },
       },
     ],
     sources: [
@@ -322,6 +325,7 @@ export const guides: Guide[] = [
     covers: [
       "Do I need a permit to clear my lot in Mount Pleasant?",
       "What's involved in clearing a lot for a new house?",
+      "Do I need a permit to grade my lot?",
     ],
   },
   {
@@ -345,6 +349,7 @@ export const guides: Guide[] = [
           "In a big storm a whole neighborhood can sit under water because the system itself is full. In August 2024, with streets flooded, the Town of Mount Pleasant said most problems weren't clogged drains: the drainage systems were full, and the ponds and wetlands around them were at capacity. Nothing done in one backyard changes that.",
           "What can be fixed is water that sits in your yard after an ordinary rain, or water that heads for your house.",
         ],
+        service: { slug: "drainage", label: "French drains and yard drainage, and how we do them" },
       },
       {
         heading: "Why water sits where it does",
@@ -383,6 +388,7 @@ export const guides: Guide[] = [
       "Why does water stand in my yard after it rains?",
       "How do you fix a spot in the yard that stays soggy?",
       "Water runs toward my house. What can be done about it?",
+      "How much should the yard slope away from the house?",
     ],
   },
   {
@@ -393,7 +399,7 @@ export const guides: Guide[] = [
     description:
       "Who handles a pool dig, how much dirt comes out, getting a machine to the backyard, and why groundwater matters for pools in Mount Pleasant and greater Charleston, SC.",
     keywords:
-      "who digs the hole for an inground pool, pool excavation Charleston SC, pool dig Mount Pleasant, pool excavation contractor, pool dirt haul off, groundwater pool dig Lowcountry",
+      "who digs the hole for an inground pool, pool excavation Charleston SC, pool dig Mount Pleasant, pool excavation company, pool dirt haul off, groundwater pool dig Lowcountry",
     answer:
       "It depends on your pool builder. Some bring their own excavator; others hire an excavation company, which digs to the builder's layout and depths, trucks the dirt away, and comes back for backfill and final grade once the pool is in.",
     serviceSlug: "pools-and-ponds",
@@ -404,9 +410,10 @@ export const guides: Guide[] = [
         heading: "Who does what",
         bullets: [
           "The pool builder sets the layout, depths and elevations, and normally handles the pool's own permit.",
-          "The excavation contractor clears a way in, digs to the builder's layout, and gets the dirt off the property.",
+          "The excavation company clears a way in, digs to the builder's layout, and gets the dirt off the property.",
           "Once the shell is in: backfill around it and a final grade, so water runs away from the pool and the house.",
         ],
+        service: { slug: "excavation", label: "Our excavation work" },
       },
       {
         heading: "How much dirt comes out",

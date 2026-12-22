@@ -120,6 +120,12 @@ const GuideBlock = ({ section }: { section: GuideSection }) => {
           {p}
         </p>
       ))}
+      {section.service && (
+        <Link to={`/services/${section.service.slug}`} className={textLinkClass}>
+          {section.service.label}
+          <LinkArrow />
+        </Link>
+      )}
       {section.see && <SeeAlso slug={section.see} />}
     </section>
   );
