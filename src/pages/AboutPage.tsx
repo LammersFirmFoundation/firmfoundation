@@ -141,6 +141,25 @@ const AboutPage = () => {
               <p className="mt-5 max-w-sm leading-relaxed text-muted-foreground md:text-lg">
                 On a job site, a life of integrity comes down to four fairly unglamorous things.
               </p>
+              {/* Proof of ownership for his free ContractorsRanked listing, the
+                  directory ChatGPT cites most for contractors (Will, 2026-12-22).
+                  Their embed code, link unchanged: the listing stays claimed only
+                  while this badge is up, so don't remove or restyle the link. */}
+              <a
+                href="https://www.contractorsranked.com/paving-contractors/mount-pleasant-sc"
+                target="_blank"
+                rel="noopener"
+                className="mt-8 inline-block"
+              >
+                <img
+                  src="https://www.contractorsranked.com/badges/contractors-ranked-listed.svg"
+                  alt="Listed on ContractorsRanked"
+                  width={240}
+                  height={80}
+                  loading="lazy"
+                  className="h-auto w-[180px] max-w-full"
+                />
+              </a>
             </div>
             <ul className="border-t border-border lg:col-span-8">
               {principles.map((principle) => (
