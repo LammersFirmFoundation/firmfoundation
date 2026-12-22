@@ -2,14 +2,10 @@ import {
   BUSINESS,
   areaServedSchema,
   postalAddressSchema,
-  serviceAreas,
 } from "@/data/business";
 import { services } from "@/data/services";
 
 const ORG_ID = `${BUSINESS.url}/#business`;
-
-/** Mount Pleasant, from the same coordinates the service-area map plots. */
-const HQ = serviceAreas.find((a) => a.name === BUSINESS.address.locality)!;
 
 /**
  * The business entity, emitted in full on the homepage.
@@ -31,10 +27,10 @@ export const localBusinessSchema = {
   "@id": ORG_ID,
   name: BUSINESS.name,
   description:
-    "Family-run excavation, landscaping and hardscapes in Mount Pleasant, SC: excavation, grading and site prep with the company's own Cat 305 CR mini excavator, pool and pond prep and land clearing, then landscape installs, sod and planting, paver patios, walkways and retaining walls, across the greater Charleston area, plus tree and stump removal, drainage, forestry mulching and custom projects.",
+    "Family-run excavation, landscaping and hardscapes in Mount Pleasant, SC: excavation, grading and site prep with the company's own Cat 305 CR mini excavator, pool and pond prep and land clearing, then landscape installs, sod and planting, paver patios, walkways and retaining walls, across the greater Charleston area, plus tree and stump removal, French drains and yard drainage, gravel driveways and pads, forestry mulching and custom projects.",
   image: `${BUSINESS.url}/og-firm-foundation.jpg`,
   logo: `${BUSINESS.url}/logo-firm-foundation.png`,
-  telephone: BUSINESS.phone,
+  telephone: BUSINESS.phoneIntl,
   email: BUSINESS.email,
   url: BUSINESS.url,
   // A relative price tier, not a cost claim.
@@ -49,14 +45,11 @@ export const localBusinessSchema = {
     opens: BUSINESS.hours.opens,
     closes: BUSINESS.hours.closes,
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: HQ.coords[0],
-    longitude: HQ.coords[1],
-  },
+  // No `geo`: the street address is hidden on every listing, and the town
+  // centre isn't where the business is (removed 2026-12-21).
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: BUSINESS.phone,
+    telephone: BUSINESS.phoneIntl,
     email: BUSINESS.email,
     contactType: "customer service",
     areaServed: "Mount Pleasant and the greater Charleston area, SC",
@@ -92,7 +85,7 @@ export const businessRef = {
   "@type": "HomeAndConstructionBusiness",
   "@id": ORG_ID,
   name: BUSINESS.name,
-  telephone: BUSINESS.phone,
+  telephone: BUSINESS.phoneIntl,
   email: BUSINESS.email,
   url: BUSINESS.url,
   address: postalAddressSchema,

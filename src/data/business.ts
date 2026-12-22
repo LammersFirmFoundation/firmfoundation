@@ -10,6 +10,8 @@ export const BUSINESS = {
   owner: "Josiah Lammers",
   phone: "(843) 998-5593",
   phoneHref: "tel:8439985593",
+  /** With the country code, which Google asks for in structured data. Schema only. */
+  phoneIntl: "+1-843-998-5593",
   email: "josiahlammers1@gmail.com",
   // Was @firmfoundation_chs, which no longer exists (checked 2026-10-17).
   instagram: "https://www.instagram.com/firmfoundation_sc",
@@ -58,10 +60,11 @@ export const smsHref =
   "sms:8439985593?&body=Hi%20Josiah%2C%20I%27d%20like%20a%20quote%20for%20";
 
 /**
- * Towns and cities we cover. These are real municipalities, so they're the
- * only ones that belong in `areaServed` as schema.org City nodes — and the map,
- * the footer, and the prerendered fallback list all read from this same array
- * so they can never disagree about coverage again.
+ * The places we cover. Most are municipalities; Daniel Island, West Ashley and
+ * Johns Island are parts of Charleston or unincorporated county, which is why
+ * the schema below calls all of them `Place` and none of them `City`. The
+ * footer, the CTA and the schema read from this one array so they can never
+ * disagree about coverage again.
  */
 export const serviceAreas: {
   name: string;
@@ -89,11 +92,14 @@ export const serviceAreaNames = serviceAreas.map((a) => a.name);
  */
 export const neighborhoods = ["Dunes West", "Park West", "Rivertowne", "Belle Hall"];
 
-/** schema.org areaServed nodes, derived so schema can't drift from the map. */
+/**
+ * schema.org areaServed nodes, derived so schema can't drift from the list.
+ * `Place` with the state in the name: three of the nine aren't cities, and
+ * `addressRegion` isn't a property of either type (2026-12-21).
+ */
 export const areaServedSchema = serviceAreaNames.map((name) => ({
-  "@type": "City" as const,
-  name,
-  addressRegion: BUSINESS.address.region,
+  "@type": "Place" as const,
+  name: `${name}, ${BUSINESS.address.region}`,
 }));
 
 /** schema.org PostalAddress, shared by every page that emits LocalBusiness. */
