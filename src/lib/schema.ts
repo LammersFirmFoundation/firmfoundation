@@ -38,7 +38,7 @@ export const localBusinessSchema = {
   founder: { "@type": "Person", name: BUSINESS.owner },
   // Only profiles confirmed as his: another company of the same name works in
   // Atlanta. Add his Nextdoor page once we have its link.
-  sameAs: [BUSINESS.instagram, BUSINESS.facebook, BUSINESS.googleMapsUrl, BUSINESS.yelp, BUSINESS.contractorsRanked],
+  sameAs: [BUSINESS.instagram, BUSINESS.facebook, BUSINESS.googleMapsUrl, BUSINESS.yelp, BUSINESS.contractorsRanked, BUSINESS.leaderExcavation],
   areaServed: areaServedSchema,
   address: postalAddressSchema,
   openingHoursSpecification: {

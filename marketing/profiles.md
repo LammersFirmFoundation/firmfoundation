@@ -84,6 +84,22 @@ drains, Forestry mulching. These are the 13 on the Google profile.
   are his operating experience on another crew, so caption them as "Josiah
   operating", not as Firm Foundation jobs).
 
+## Where he is listed (2026-12-23)
+
+| Listing | State |
+|---|---|
+| Google | Live. 16 service areas, Facebook linked. |
+| Yelp, ContractorsRanked, LeaderExcavation, Facebook | Live, linked in `sameAs`. LeaderExcavation still needs its hours, photos and description, from Josiah's login. |
+| Nextdoor | Live. The page link is still needed for `sameAs`. |
+| Angi | Free account set up, paid leads off. The public page isn't confirmed yet. Hours would not save (their error), so try again. |
+| Bing Places | Copies from Google. Verified, still "Pending publish". If it is still pending around 2027-01-05, write to Bing support. |
+| Procore | Submitted, in their review. Once approved, turn on "open to receiving bids". |
+| BBB, DirtworkDirectory, BestProsInTown | Submitted, waiting on review. BestProsInTown says 3 to 4 months. |
+| Apple Maps | Not possible: Apple doesn't list a business that only works at the customer's property. |
+
+All of these are the free versions. Don't buy leads, ads, badges or paid
+accreditation without asking Josiah.
+
 ## When a profile goes live
 
 Add its public URL to `sameAs` in `src/lib/schema.ts` (Facebook also gets a

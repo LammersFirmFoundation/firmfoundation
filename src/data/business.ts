@@ -24,10 +24,12 @@ export const BUSINESS = {
   // By ID, so it still works when the page's name changes. Confirmed his by the
   // phone number and website on it (2026-12-23).
   facebook: "https://www.facebook.com/profile.php?id=61566203393344",
-  /** Claimed listings, for schema sameAs only (both checked 2026-12-23). */
+  /** Claimed listings, for schema sameAs only (all checked 2026-12-23). */
   yelp: "https://www.yelp.com/biz/firm-foundation-property-services-mount-pleasant-2",
   contractorsRanked:
     "https://www.contractorsranked.com/contractor/mount-pleasant-sc/firm-foundation-property-services",
+  leaderExcavation:
+    "https://leaderexcavation.com/sc/charleston-county/firm-foundation-property-services/",
   /**
    * Opening hours (Will, 2026-11-19: 6 a.m. to 7 p.m. every day except
    * Sunday). Every listing must show these exactly, Google first: hours that
