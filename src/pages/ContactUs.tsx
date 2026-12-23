@@ -394,7 +394,7 @@ const ContactUs = () => {
                       {BUSINESS.address.locality}, {BUSINESS.address.region}
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      Serving {serviceAreaNames.join(", ")}.
+                      We come to you, so there's no storefront to visit. Serving {serviceAreaNames.join(", ")}.
                     </p>
                   </dd>
                 </div>

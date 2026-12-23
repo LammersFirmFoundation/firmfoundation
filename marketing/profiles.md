@@ -91,7 +91,7 @@ drains, Forestry mulching. These are the 13 on the Google profile.
 | Google | Live. 16 service areas, Facebook linked. |
 | Yelp, ContractorsRanked, LeaderExcavation, Facebook | Live, linked in `sameAs`. LeaderExcavation still needs its hours, photos and description, from Josiah's login. |
 | Nextdoor | Live. The page link is still needed for `sameAs`. |
-| Angi | Free account set up, paid leads off. The public page isn't confirmed yet. Hours would not save (their error), so try again. |
+| Angi | Free account set up, no card, paid leads off. Don't count on a public page: Angi's 2025 annual report lists the profile page and directory listing as part of its paid membership. Not buying it. |
 | Bing Places | Copies from Google. Verified, still "Pending publish". If it is still pending around 2027-01-05, write to Bing support. |
 | Procore | Submitted, in their review. Once approved, turn on "open to receiving bids". |
 | BBB, DirtworkDirectory, BestProsInTown | Submitted, waiting on review. BestProsInTown says 3 to 4 months. |
