@@ -37,8 +37,8 @@ export const localBusinessSchema = {
   priceRange: "$$",
   founder: { "@type": "Person", name: BUSINESS.owner },
   // Only profiles confirmed as his: another company of the same name works in
-  // Atlanta. Add his Facebook and Nextdoor pages once we have their links.
-  sameAs: [BUSINESS.instagram, BUSINESS.googleMapsUrl, BUSINESS.yelp, BUSINESS.contractorsRanked],
+  // Atlanta. Add his Nextdoor page once we have its link.
+  sameAs: [BUSINESS.instagram, BUSINESS.facebook, BUSINESS.googleMapsUrl, BUSINESS.yelp, BUSINESS.contractorsRanked],
   areaServed: areaServedSchema,
   address: postalAddressSchema,
   openingHoursSpecification: {

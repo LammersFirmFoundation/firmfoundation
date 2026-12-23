@@ -21,6 +21,9 @@ export const BUSINESS = {
   /** Built from the same place_id api/reviews.ts pins; used in schema sameAs. */
   googleMapsUrl:
     "https://www.google.com/maps/place/?q=place_id:ChIJ5eaJLR-TCSgRcovM30Gs8yw",
+  // By ID, so it still works when the page's name changes. Confirmed his by the
+  // phone number and website on it (2026-12-23).
+  facebook: "https://www.facebook.com/profile.php?id=61566203393344",
   /** Claimed listings, for schema sameAs only (both checked 2026-12-23). */
   yelp: "https://www.yelp.com/biz/firm-foundation-property-services-mount-pleasant-2",
   contractorsRanked:

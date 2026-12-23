@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Instagram, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, Instagram, Facebook, Clock } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { coreServices, moreServices } from "@/data/services";
 import logoBadge from "@/assets/brand/logo-badge.svg";
@@ -128,6 +128,17 @@ const Footer = () => {
                   className="hover:text-primary transition-colors"
                 >
                   {BUSINESS.instagramHandle}
+                </a>
+              </li>
+              <li className="flex items-start gap-3 min-w-0 break-words">
+                <Facebook className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                <a
+                  href={BUSINESS.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
+                  Facebook
                 </a>
               </li>
             </ul>

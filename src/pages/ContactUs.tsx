@@ -411,6 +411,19 @@ const ContactUs = () => {
                     </a>
                   </dd>
                 </div>
+                <div className="grid grid-cols-1 gap-1 py-5 min-[360px]:grid-cols-[5.5rem_minmax(0,1fr)] min-[360px]:gap-4">
+                  <dt className="text-muted-foreground">Facebook</dt>
+                  <dd className="min-w-0">
+                    <a
+                      href={BUSINESS.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-foreground underline decoration-foreground/25 underline-offset-[5px] transition-colors [overflow-wrap:anywhere] hover:decoration-foreground"
+                    >
+                      {BUSINESS.shortName}
+                    </a>
+                  </dd>
+                </div>
               </dl>
             </div>
 
