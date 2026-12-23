@@ -36,7 +36,9 @@ export const localBusinessSchema = {
   // A relative price tier, not a cost claim.
   priceRange: "$$",
   founder: { "@type": "Person", name: BUSINESS.owner },
-  sameAs: [BUSINESS.instagram, BUSINESS.googleMapsUrl],
+  // Only profiles confirmed as his: another company of the same name works in
+  // Atlanta. Add his Facebook and Nextdoor pages once we have their links.
+  sameAs: [BUSINESS.instagram, BUSINESS.googleMapsUrl, BUSINESS.yelp, BUSINESS.contractorsRanked],
   areaServed: areaServedSchema,
   address: postalAddressSchema,
   openingHoursSpecification: {

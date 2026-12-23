@@ -87,6 +87,67 @@ const GuideBlock = ({ section }: { section: GuideSection }) => {
     );
   }
 
+  if (section.kind === "prices") {
+    const rows = findService(section.serviceSlug)?.prices?.rows ?? [];
+    return (
+      <section>
+        <h2 className={headingClass}>{section.heading}</h2>
+        {/* A real table, so a screen reader and a search engine both read each
+            job with its price. Numerals in the serif, like the phone number. */}
+        <table className="mt-7 w-full border-t border-border text-left">
+          <caption className="sr-only">Estimated prices from Firm Foundation</caption>
+          <thead className="sr-only">
+            <tr>
+              <th scope="col">Job</th>
+              <th scope="col">Estimated price</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.job} className="border-b border-border">
+                <th scope="row" className="py-5 pl-0 pr-4 align-baseline font-semibold text-foreground">
+                  {row.job}
+                </th>
+                <td className="py-5 pl-0 pr-0 text-right align-baseline font-serif text-lg tabular-nums text-foreground sm:text-[1.375rem]">
+                  {row.range}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {section.then?.map((p) => (
+          <p key={p} className="mt-5">
+            {p}
+          </p>
+        ))}
+      </section>
+    );
+  }
+
+  if (section.kind === "priceFactors") {
+    const factors = findService(section.serviceSlug)?.priceFactors ?? [];
+    return (
+      <section>
+        <h2 className={headingClass}>{section.heading}</h2>
+        <ul className="mt-5 space-y-3.5">
+          {factors.map((factor) => (
+            <li key={factor.label} className="flex gap-3.5">
+              <Bullet />
+              <span className="min-w-0">
+                <span className="font-semibold text-foreground">{factor.label}.</span> {factor.detail}
+              </span>
+            </li>
+          ))}
+        </ul>
+        {section.then?.map((p) => (
+          <p key={p} className="mt-5">
+            {p}
+          </p>
+        ))}
+      </section>
+    );
+  }
+
   return (
     <section>
       <h2 className={headingClass}>{section.heading}</h2>
@@ -155,6 +216,8 @@ const GuidePage = () => {
   const path = `/guides/${guide.slug}`;
   const quoteHref = `/contact?problem=${problem.id}`;
   const others = guides.filter((g) => g.slug !== guide.slug);
+  // Only a cost guide has prices, and they carry their own date.
+  const priced = guide.sections.some((s) => s.kind === "prices") ? service.prices : undefined;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -241,6 +304,12 @@ const GuidePage = () => {
             </div>
 
             <p className="mt-5 max-w-[60rem] text-sm text-muted-foreground md:pl-[13rem]">
+              {priced && (
+                <>
+                  Prices are Josiah&rsquo;s estimates as of{" "}
+                  <time dateTime={priced.asOf}>{formatGuideDate(priced.asOf)}</time>.{" "}
+                </>
+              )}
               Rules checked <time dateTime={guide.checked}>{formatGuideDate(guide.checked)}</time> against
               the sources at the end of this page.
             </p>

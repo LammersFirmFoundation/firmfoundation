@@ -19,10 +19,10 @@ const GuidesPage = () => (
 
     <main id="main" className="flex-1 pt-24">
       <SEO
-        title="Guides: Lawns, Land & Drainage in Mount Pleasant | Firm Foundation"
-        description="Straight answers to what people ask before laying sod, clearing, digging or draining a yard in Mount Pleasant and greater Charleston, SC, with sources."
+        title="Guides: Costs, Permits & Drainage, Mount Pleasant | Firm Foundation"
+        description="What a French drain or land clearing costs, which permits you need, and more: straight answers for yards in Mount Pleasant and greater Charleston, SC, with sources."
         canonical="/guides"
-        keywords="Mount Pleasant tree permit, clearing a lot Mount Pleasant, yard drainage Charleston SC, pool excavation, stump grinding vs removal"
+        keywords="French drain cost, land clearing cost Charleston SC, Mount Pleasant tree permit, clearing a lot Mount Pleasant, yard drainage Charleston SC, pool excavation, stump grinding vs removal"
         jsonLd={[
           {
             "@context": "https://schema.org",
@@ -55,7 +55,7 @@ const GuidesPage = () => (
             className="hero-rise max-w-md text-subtitle leading-relaxed text-muted-foreground lg:col-span-4 lg:pb-2"
             style={{ animationDelay: "160ms" }}
           >
-            Answered with the local rules, and where each rule comes from.
+            What things cost, what the local rules say, and where each rule comes from.
           </p>
         </div>
       </section>

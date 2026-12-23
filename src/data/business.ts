@@ -21,6 +21,10 @@ export const BUSINESS = {
   /** Built from the same place_id api/reviews.ts pins; used in schema sameAs. */
   googleMapsUrl:
     "https://www.google.com/maps/place/?q=place_id:ChIJ5eaJLR-TCSgRcovM30Gs8yw",
+  /** Claimed listings, for schema sameAs only (both checked 2026-12-23). */
+  yelp: "https://www.yelp.com/biz/firm-foundation-property-services-mount-pleasant-2",
+  contractorsRanked:
+    "https://www.contractorsranked.com/contractor/mount-pleasant-sc/firm-foundation-property-services",
   /**
    * Opening hours (Will, 2026-11-19: 6 a.m. to 7 p.m. every day except
    * Sunday). Every listing must show these exactly, Google first: hours that
@@ -60,11 +64,12 @@ export const smsHref =
   "sms:8439985593?&body=Hi%20Josiah%2C%20I%27d%20like%20a%20quote%20for%20";
 
 /**
- * The places we cover. Most are municipalities; Daniel Island, West Ashley and
- * Johns Island are parts of Charleston or unincorporated county, which is why
- * the schema below calls all of them `Place` and none of them `City`. The
- * footer, the CTA and the schema read from this one array so they can never
- * disagree about coverage again.
+ * The places we cover. Most are municipalities; Daniel Island, West Ashley,
+ * Johns Island, Wando and Huger aren't, which is why the schema below calls all
+ * of them `Place` and none of them `City`. The CTA, the contact page and the
+ * schema read from this one array so they can never disagree about coverage
+ * again. The last six were added on 2026-12-23 from Josiah's own list; he also
+ * said he'll travel farther for larger projects.
  */
 export const serviceAreas: {
   name: string;
@@ -81,6 +86,12 @@ export const serviceAreas: {
   { name: "James Island", coords: [32.733, -79.945], tooltipDir: "bottom", tooltipOffset: [0, 10] },
   { name: "Johns Island", coords: [32.7, -80.03], tooltipDir: "left", tooltipOffset: [-10, 0] },
   { name: "Folly Beach", coords: [32.6552, -79.9404], tooltipDir: "bottom", tooltipOffset: [0, 10] },
+  { name: "North Charleston", coords: [32.8546, -79.9748], tooltipDir: "left", tooltipOffset: [-10, 0] },
+  { name: "Goose Creek", coords: [32.981, -80.0326], tooltipDir: "left", tooltipOffset: [-10, 0] },
+  { name: "Summerville", coords: [33.0185, -80.1756], tooltipDir: "left", tooltipOffset: [-10, 0] },
+  { name: "Wando", coords: [32.935, -79.83], tooltipDir: "right", tooltipOffset: [10, 0] },
+  { name: "Huger", coords: [33.0935, -79.8045], tooltipDir: "top", tooltipOffset: [0, -10] },
+  { name: "Awendaw", coords: [33.0377, -79.6134], tooltipDir: "right", tooltipOffset: [10, 0] },
 ];
 
 export const serviceAreaNames = serviceAreas.map((a) => a.name);
@@ -94,7 +105,7 @@ export const neighborhoods = ["Dunes West", "Park West", "Rivertowne", "Belle Ha
 
 /**
  * schema.org areaServed nodes, derived so schema can't drift from the list.
- * `Place` with the state in the name: three of the nine aren't cities, and
+ * `Place` with the state in the name: several of them aren't cities, and
  * `addressRegion` isn't a property of either type (2026-12-21).
  */
 export const areaServedSchema = serviceAreaNames.map((name) => ({

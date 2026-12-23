@@ -85,6 +85,7 @@ export const questionsByService: Record<string, QuoteQuestion[]> = {
         "Bring in fill",
         "Site prep for a build",
         "Trenching",
+        "Tear something out",
         "Something else",
       ],
       multi: true,

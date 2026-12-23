@@ -28,7 +28,7 @@ const faqs = [
     question: "What areas do you serve?",
     answer: `The greater Charleston area, including ${serviceAreaNames
       .slice(0, -1)
-      .join(", ")}, and ${serviceAreaNames[serviceAreaNames.length - 1]}.`,
+      .join(", ")}, and ${serviceAreaNames[serviceAreaNames.length - 1]}. For a larger project we'll travel farther, so ask.`,
   },
   {
     question: "How do I get a quote?",

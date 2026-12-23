@@ -158,11 +158,12 @@ const ServiceDetailPage = () => {
   const plateWithWork = plateBelow && !service.approaches;
 
   // Price is the first question anyone has, so it is the first answer, not a
-  // section of its own. Still no numbers: a range Josiah hasn't set is a
-  // promise he didn't make. What moves the price is the honest answer.
+  // section of its own. Numbers only where Josiah has given his own range
+  // (`prices`); everywhere else, what moves the price is the honest answer.
   const priceQuestion = service.priceQuestion ?? `How much does ${service.title.toLowerCase()} cost?`;
-  const priceIntro =
-    "There's no price list here, on purpose: no two pieces of ground are the same. Josiah walks it and gives you a straight number. What it comes down to:";
+  const priceIntro = service.prices
+    ? `${service.prices.summary} Treat that as an estimate, not a quote. Josiah prices each job by the project, not by the hour, once he's walked it. What it comes down to:`
+    : "There's no price list here, on purpose: no two pieces of ground are the same. Josiah walks it and gives you a straight number. What it comes down to:";
   const faqs: FaqEntry[] = [
     ...(service.priceFactors
       ? [
@@ -180,6 +181,7 @@ const ServiceDetailPage = () => {
                 </ul>
               </>
             ),
+            footer: guideCovering(priceQuestion) ? <FullAnswer question={priceQuestion} /> : undefined,
           },
         ]
       : []),

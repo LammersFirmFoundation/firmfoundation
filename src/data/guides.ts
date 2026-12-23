@@ -15,7 +15,7 @@ import { yardProblems } from "@/data/yard-problems";
  *
  * Rules, so these stay worth citing:
  *
- * 1. **Few and real.** Six pages, each a question people ask before they
+ * 1. **Few and real.** Eight pages, each a question people ask before they
  *    call. Never a page per town ("land clearing in Folly Beach"): Google
  *    treats those as doorway pages, and they would cost the site more than
  *    they could earn.
@@ -26,7 +26,10 @@ import { yardProblems } from "@/data/yard-problems";
  *    from, and `checked` is the day they were last read against those
  *    sources. Ordinances change; re-check yearly and bump `checked` only when
  *    you actually have.
- * 4. **No prices and no licensing claims**, the same as the rest of the site.
+ * 4. **No licensing claims, and only Josiah's own prices.** The two cost guides
+ *    (2026-12-23) read his ranges from `prices` in services.ts, always called
+ *    estimates. Never add a figure he didn't give, or an average from
+ *    somewhere else.
  * 5. **Never write an answer twice.** A section can pull a service FAQ in
  *    (`kind: "faq"`) or a service's options (`kind: "approaches"`) rather than
  *    restating them, and the "what Josiah looks at" section comes from the
@@ -50,7 +53,11 @@ export type GuideSection =
   /** A service FAQ, rendered with its question as the heading. Single source: services.ts. */
   | { kind: "faq"; question: string }
   /** A service's `approaches`, the choice a homeowner has to make. */
-  | { kind: "approaches"; heading: string; serviceSlug: string };
+  | { kind: "approaches"; heading: string; serviceSlug: string }
+  /** A service's `prices`, Josiah's own ranges. */
+  | { kind: "prices"; heading: string; serviceSlug: string; then?: string[] }
+  /** A service's `priceFactors`, what moves a job's price. */
+  | { kind: "priceFactors"; heading: string; serviceSlug: string; then?: string[] };
 
 export type GuideSource = { label: string; url?: string };
 
@@ -78,8 +85,8 @@ export type Guide = {
   published: string;
   checked: string;
   /**
-   * Service-page FAQ and yard-problem questions this guide is the long answer
-   * to. Each one gets a "full answer" link on its service page.
+   * Service-page FAQ, price and yard-problem questions this guide is the long
+   * answer to. Each one gets a "full answer" link on its service page.
    */
   covers: string[];
 };
@@ -101,12 +108,149 @@ const SC_811: GuideSource = {
   url: "https://law.justia.com/codes/south-carolina/title-58/chapter-36/section-58-36-60/",
 };
 
+const JOSIAH_PRICES: GuideSource = {
+  label: "Prices: Josiah Lammers, owner of Firm Foundation, December 2026",
+};
+
 const HGIC = (n: number, title: string, slug: string): GuideSource => ({
   label: `Clemson Cooperative Extension, HGIC ${n}, ${title}`,
   url: `https://hgic.clemson.edu/factsheet/${slug}/`,
 });
 
 export const guides: Guide[] = [
+  {
+    slug: "french-drain-cost",
+    short: "What a French drain costs",
+    question: "How much does a French drain cost in Mount Pleasant?",
+    title: "French Drain Cost, Mount Pleasant & Charleston | Firm Foundation",
+    description:
+      "Our estimate for a French drain in Mount Pleasant and Charleston, SC: $1,000 to $4,500. What moves the price, and what to ask when you compare quotes.",
+    keywords:
+      "French drain cost Mount Pleasant SC, French drain cost Charleston SC, how much does a French drain cost, yard drainage cost, French drain price, French drain quote",
+    answer:
+      "With us, a French drain usually runs $1,000 to $4,500 in Mount Pleasant and around Charleston. That's an estimate, not a quote. Where a yard lands depends mostly on how far the water has to travel, how deep the trench goes, and what's in the way, so Josiah walks it before he gives you a price.",
+    serviceSlug: "drainage",
+    problemId: "soggy-spot",
+    plate: "drainage",
+    sections: [
+      {
+        kind: "prices",
+        heading: "What it usually costs",
+        serviceSlug: "drainage",
+        then: [
+          "We price by the project, not by the hour or the day. The walk-through is free, and you have the number before any work starts.",
+        ],
+      },
+      {
+        kind: "priceFactors",
+        heading: "What moves the price",
+        serviceSlug: "drainage",
+        then: [
+          "So a short run across open lawn, with somewhere to drain close by, sits toward the low end. A long run past a fence, a driveway and planted beds sits toward the high end.",
+        ],
+      },
+      {
+        kind: "approaches",
+        heading: "You may not need a French drain",
+        serviceSlug: "drainage",
+      },
+      { kind: "faq", question: "How deep should a French drain be, and how much fall does it need?" },
+      { kind: "faq", question: "Do I need a permit for a French drain, and where can it empty?" },
+      {
+        heading: "What to ask when you compare quotes",
+        paragraphs: [
+          "Two prices for a French drain can be for two different jobs. These questions show you what you're being offered:",
+        ],
+        bullets: [
+          "Where does the water come out? If nobody can point to the spot, the drain won't work at any price.",
+          "How much does the ground fall between the wet spot and that outlet?",
+          "Is it washed stone, with filter fabric around it?",
+          "Does the price cover hauling off the dirt and putting the lawn and beds back?",
+        ],
+        service: { slug: "drainage", label: "How we do French drains and yard drainage" },
+        see: "yard-floods-after-rain",
+      },
+    ],
+    sources: [
+      JOSIAH_PRICES,
+      {
+        label: "Clemson Cooperative Extension, Dealing with Spring Drainage",
+        url: "https://hgic.clemson.edu/dealing-with-spring-drainage/",
+      },
+      {
+        label: "Town of Mount Pleasant, stormwater questions (drain connections and easements)",
+        url: "https://www.tompsc.com/faq.aspx?TID=42",
+      },
+      MP_SINGLE_FAMILY,
+      {
+        label: "City of Charleston, Flooding and Sea Level Rise guide (Permit Center)",
+        url: "https://www.charleston-sc.gov/DocumentCenter/View/32626",
+      },
+    ],
+    published: "2026-12-23",
+    checked: "2026-12-23",
+    covers: ["How much does a French drain cost?"],
+  },
+  {
+    slug: "land-clearing-cost",
+    short: "What land clearing costs",
+    question: "How much does it cost to clear land around Charleston?",
+    title: "Land Clearing Cost in Charleston, SC, by Lot Size | Firm Foundation",
+    description:
+      "Our land clearing estimates around Charleston, SC: $1,500 to $3,500 for a quarter acre, $4,500 to $9,000+ for a full acre. See what moves the price.",
+    keywords:
+      "land clearing cost Charleston SC, cost to clear an acre South Carolina, lot clearing cost Mount Pleasant SC, how much does it cost to clear a lot, land clearing cost per acre, half acre clearing cost",
+    answer:
+      "With us, clearing a quarter acre usually runs $1,500 to $3,500, a half acre $3,000 to $5,500, and a full acre $4,500 to $9,000 or more. Those are estimates, not quotes. What's growing there, how a machine gets in, and where the debris goes decide the rest, so Josiah walks the lot before he gives you a price.",
+    serviceSlug: "land-clearing",
+    problemId: "overgrown",
+    plate: "clearing",
+    sections: [
+      {
+        kind: "prices",
+        heading: "What it usually costs, by size",
+        serviceSlug: "land-clearing",
+        then: [
+          "We price by the project, not by the hour or the day. To picture the sizes, a quarter acre is a little over 100 by 100 feet.",
+          "The price per acre comes down as the job gets bigger. At these numbers, clearing one quarter acre works out to $6,000 to $14,000 an acre. So a per-acre price you read somewhere won't tell you much about a small lot.",
+        ],
+      },
+      { kind: "priceFactors", heading: "What moves the price", serviceSlug: "land-clearing" },
+      { kind: "approaches", heading: "How much of it has to go", serviceSlug: "land-clearing" },
+      {
+        heading: "Costs that aren't the clearing",
+        bullets: [
+          "Permits. Clearing or grading a single-family lot in Mount Pleasant needs the Town's stormwater management and tree preservation permit before work starts.",
+          "Protected trees. A tree removal request in Mount Pleasant has a $50 application fee, and the Town can require replacement trees.",
+          "Wet ground. If part of the lot could be a wetland, have it checked before anything is cleared. Sometimes that means paying for a delineation.",
+        ],
+        see: "clearing-a-lot-in-mount-pleasant",
+      },
+      { kind: "faq", question: "Will the town pick up the debris?" },
+      {
+        heading: "What to send for a faster answer",
+        bullets: [
+          "A few photos: the view from the road, and the thickest part.",
+          "Roughly how much ground, even if it's a guess.",
+          "Which trees you want to keep.",
+          "What it's for: a house, a pool, a shed, or just a yard you can use.",
+        ],
+        service: { slug: "land-clearing", label: "How we clear land" },
+      },
+    ],
+    sources: [
+      JOSIAH_PRICES,
+      MP_SINGLE_FAMILY,
+      MP_TREES,
+      {
+        label: "33 CFR 323.2, discharges of dredged or fill material (wetlands)",
+        url: "https://www.ecfr.gov/current/title-33/chapter-II/part-323/section-323.2",
+      },
+    ],
+    published: "2026-12-23",
+    checked: "2026-12-23",
+    covers: ["How much does it cost to clear a lot?"],
+  },
   {
     slug: "best-grass-for-charleston",
     short: "The best grass for Charleston",
@@ -535,6 +679,7 @@ export const formatGuideDate = (iso: string) => {
  */
 if (import.meta.env.DEV || import.meta.env.SSR) {
   const problemQuestions = new Set(yardProblems.map((p) => p.question));
+  const priceQuestions = new Set(services.map((s) => s.priceQuestion));
   const slugs = new Set(guides.map((g) => g.slug));
   for (const guide of guides) {
     const fail = (why: string) => {
@@ -548,12 +693,18 @@ if (import.meta.env.DEV || import.meta.env.SSR) {
       if (section.kind === "approaches" && !services.find((s) => s.slug === section.serviceSlug)?.approaches) {
         fail(`pulls in approaches from "${section.serviceSlug}", which has none`);
       }
+      if (
+        (section.kind === "prices" || section.kind === "priceFactors") &&
+        !services.find((s) => s.slug === section.serviceSlug)?.[section.kind]
+      ) {
+        fail(`pulls in ${section.kind} from "${section.serviceSlug}", which has none`);
+      }
       if ("see" in section && section.see && !slugs.has(section.see)) {
         fail(`links to unknown guide "${section.see}"`);
       }
     }
     for (const question of guide.covers) {
-      if (!findServiceFaq(question) && !problemQuestions.has(question)) {
+      if (!findServiceFaq(question) && !problemQuestions.has(question) && !priceQuestions.has(question)) {
         fail(`covers a question no service page asks: "${question}"`);
       }
     }

@@ -34,7 +34,7 @@ const Footer = () => {
 
         {/* No service-areas column: the closing CTA directly above lists the
             towns on every page, and the footer repeating them was about 300px
-            of the same nine names on a phone. */}
+            of the same names on a phone. */}
         <div className="grid grid-cols-2 md:grid-cols-[1fr_1fr_1.2fr] gap-x-6 sm:gap-x-8 gap-y-10">
           <div className="min-w-0">
             <h2 className="eyebrow text-muted-foreground mb-4">Services</h2>

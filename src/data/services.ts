@@ -156,9 +156,16 @@ export type Service = {
    */
   related?: string[];
   /**
-   * What moves the price — never the price itself. Rendered as the first FAQ
-   * answer on the service page. There are no numbers on this site on purpose:
-   * a range Josiah hasn't set is a promise he didn't make.
+   * Josiah's own estimated ranges, for the jobs he has given them for (first
+   * set 2026-12-23). The single source: the service page's price answer and the
+   * cost guide both read it. Never add or round a number he didn't give; a
+   * range he hasn't set is a promise he didn't make. `asOf` is the day he gave
+   * them.
+   */
+  prices?: { asOf: string; summary: string; rows: { job: string; range: string }[] };
+  /**
+   * What moves the price. Rendered as the first FAQ answer on the service page,
+   * after `prices` when there are any.
    */
   priceFactors?: ServiceItem[];
   /** Overrides the default "How much does <service> cost?" — use the phrasing people search. */
@@ -217,6 +224,7 @@ export const services: Service[] = [
       { label: "Trenching", detail: "Trenches for drain lines and conduit, backfilled and packed" },
       { label: "Fill Dirt & Topsoil", detail: "Brought in, spread and graded" },
       { label: "Haul-Off", detail: "Spoils loaded out so the site is clean when we leave" },
+      { label: "Small Demolition", detail: "Old concrete, patios, retaining walls and sheds taken out and hauled off" },
       { label: "Gravel Driveways & Pads", detail: "New drives, regrading, and shed and parking pads", href: "/services/gravel-driveways" },
     ],
     related: ["drainage", "gravel-driveways"],
@@ -276,6 +284,21 @@ export const services: Service[] = [
           "In Mount Pleasant, clearing, excavating or filling a lot needs a zoning permit first (Zoning Code §156.1171), and unincorporated Charleston County requires a stormwater permit once land disturbance passes 5,000 square feet. Near the marsh, state stormwater rules can apply to jobs well under an acre.",
       },
       {
+        // What he takes down: Josiah, 2026-12-23. The permit: tompsc.com/1111,
+        // "Building permits are required for any owner, contractor, or
+        // authorized agent who intends to construct, enlarge, alter, repair,
+        // move, demolish ... a building or structure"; exceptions include
+        // "One-story detached accessory structures used as storage sheds,
+        // playhouses, and similar uses that are less than 200 square feet" and
+        // "Retaining walls not over 4 feet"; "Where a building permit is not
+        // required, Site Plan approval is still required". Old Village: Zoning
+        // Code §156.432(I), "The Commission shall review all requests for
+        // demolition", accessory buildings included. Read 2026-12-23.
+        question: "Do you do demolition?",
+        answer:
+          "Yes, the small kind: concrete, patios, retaining walls, sheds and other small structures, with the debris hauled off. In Mount Pleasant, taking down a building or structure generally needs a building permit. The Town's exceptions include one-story storage sheds under 200 square feet and retaining walls 4 feet and under, though it still requires site plan approval for those. In the Old Village Historic District, demolition goes to the district's commission first, sheds included.",
+      },
+      {
         // Kept to one answer on purpose: Will, 2026-11-19, "that is another
         // option, but I don't want that to get in the way of things."
         question: "Can I rent your dump trailer?",
@@ -289,6 +312,7 @@ export const services: Service[] = [
     tier: "core",
     title: "Landscaping",
     navBlurb: "New beds, planting, sod, mulch and pine straw",
+    related: ["drainage"],
     plate: "beds",
     image: landscaping,
     imageSrcSet: landscapingSet,
@@ -560,6 +584,16 @@ export const services: Service[] = [
     slug: "land-clearing",
     tier: "core",
     priceQuestion: "How much does it cost to clear a lot?",
+    prices: {
+      asOf: "2026-12-23",
+      summary:
+        "Clearing usually runs $1,500 to $3,500 for a quarter acre, $3,000 to $5,500 for a half acre, and $4,500 to $9,000 or more for a full acre.",
+      rows: [
+        { job: "A quarter acre", range: "$1,500 to $3,500" },
+        { job: "A half acre", range: "$3,000 to $5,500" },
+        { job: "A full acre", range: "$4,500 to $9,000+" },
+      ],
+    },
     title: "Land Clearing",
     navBlurb: "Backyards, lots and fence lines, cleared and cleaned up",
     plate: "clearing",
@@ -612,7 +646,7 @@ export const services: Service[] = [
       ],
     },
     priceFactors: [
-      { label: "How thick it is", detail: "Density matters more than size. A small yard thick with vines and scrub can take longer than a bigger stretch of open pines." },
+      { label: "How thick it is", detail: "Density can matter as much as size. A small yard thick with vines and scrub can take longer than a bigger stretch of open pines." },
       { label: "What's on it", detail: "Brush and saplings go quickly. Big trees and stumps are what add time." },
       { label: "What stays", detail: "Clearing around keeper trees is slower, more careful work than clearing everything." },
       { label: "Where the debris goes", detail: "Loading and hauling everything off is one of the larger parts of most clearing jobs. Where the ground will stay natural, mulching the brush in place is the other option." },
@@ -724,6 +758,12 @@ export const services: Service[] = [
     h1: "French drains & yard drainage",
     navBlurb: "French drains, swales, ditches and culverts",
     plate: "drainage",
+    priceQuestion: "How much does a French drain cost?",
+    prices: {
+      asOf: "2026-12-23",
+      summary: "A French drain usually runs $1,000 to $4,500.",
+      rows: [{ job: "A French drain", range: "$1,000 to $4,500" }],
+    },
     image: drainagePipe,
     imageSrcSet: drainagePipeSet,
     alt: "A mini excavator next to a coil of perforated drain pipe",
@@ -922,7 +962,7 @@ export const services: Service[] = [
     items: [
       { label: "New Gravel Driveways", detail: "Cut to firm ground, then base and stone, compacted as it goes in" },
       { label: "Regrading Old Drives", detail: "Ruts and potholes cut out, the crown put back, fresh stone on top" },
-      { label: "Soft Ground", detail: "Fabric can go under the base where the ground won't hold stone" },
+      { label: "Soft Ground", detail: "Geotextile fabric laid under the base where the ground won't hold stone" },
       { label: "Crown & Side Ditches", detail: "High in the middle, with somewhere at the edges for the water to go" },
       { label: "Driveway Culverts", detail: "Pipe cleared or set where the drive crosses a ditch on your property" },
       { label: "Shed Pads", detail: "Level and compacted, set so water sheds off instead of sitting under the floor" },
@@ -942,7 +982,7 @@ export const services: Service[] = [
         {
           name: "Rebuild",
           detail:
-            "The soft ground comes out and the base is built back up in compacted layers before any stone goes on. Fabric can go under it where the soil won't hold stone.",
+            "The soft ground comes out and the base is built back up in compacted layers before any stone goes on. Fabric goes under it where the soil won't hold stone.",
           bestFor: "Drives that rut again soon after new gravel goes down",
         },
       ],
@@ -1034,7 +1074,14 @@ export const services: Service[] = [
         // of fine soils up into the new 'clean' gravel base layer". Read 2026-12-22.
         question: "Do I need fabric under a gravel driveway?",
         answer:
-          "Over soft or wet ground, it's worth having. Maine's environmental agency explains it well in its gravel road manual: fabric under the base separates the stone from the fine, poorly drained soil below, and helps keep that soil from working its way up into it. On firm ground that drains, a compacted base may be all the drive needs.",
+          "Over soft or wet ground, it's worth having. Maine's environmental agency explains it well in its gravel road manual: fabric under the base separates the stone from the fine, poorly drained soil below, and helps keep that soil from working its way up into it. On firm ground that drains, a compacted base may be all the drive needs. We lay it when the ground calls for it.",
+      },
+      {
+        // Josiah sets them, depending on the project (2026-12-23). Easements:
+        // tompsc.com/faq.aspx?TID=42, quoted at the drainage permit FAQ.
+        question: "Do you install driveway culverts?",
+        answer:
+          "Yes, where the job calls for one. When a drive crosses a ditch, a pipe under it lets the water keep moving instead of backing up or running over the top. If that ditch sits in a road's right-of-way or a drainage easement, whoever controls it has a say first. In Mount Pleasant, piping a ditch in an easement takes a plan and an encroachment permit application, and the Town says not every change can be approved.",
       },
       {
         // Same manual: "The grader should cut to the full depth of the
