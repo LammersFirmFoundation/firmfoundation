@@ -241,6 +241,8 @@ const Header = ({ transparent = false, brandInHero = false }: HeaderProps) => {
                     {[
                       ...coreServices.map((s) => ({ path: `/services/${s.slug}`, label: s.title })),
                       ...navLinks.map((l) => ({ path: l.path, label: l.label })),
+                      // Phone menu only: a sixth link wraps the desktop phone number at 1280px.
+                      { path: "/guides", label: "Costs & guides" },
                     ].map((item, i) => (
                       <li key={item.path} className={i === coreServices.length ? "border-t-2 border-t-foreground/15" : undefined}>
                         <SheetClose asChild>

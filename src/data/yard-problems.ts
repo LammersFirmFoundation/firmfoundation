@@ -369,6 +369,21 @@ export const yardProblems: YardProblem[] = [
 
   // ── Something to dig or build ───────────────────────────────────────────
   {
+    id: "new-home",
+    group: "Something to dig or build",
+    label: "We're building a house and need the site work",
+    question: "Who does the excavation and grading for a new home?",
+    cause:
+      "An excavation company, working to the builder's plans. Plenty of builders already have one. If yours doesn't, or you're building on your own lot, it's yours to line up.",
+    fix:
+      "We do it in Mount Pleasant and across greater Charleston: clearing the footprint, cutting and filling to the grade on the plans, trenching, hauling off the spoils, and coming back for the final grade once the house is up.",
+    visit:
+      "The site plan and the finished floor height if you have them, how trucks will get in, where water goes now, and which trees are staying.",
+    serviceSlug: "excavation",
+    service: "Excavation & Grading",
+    note: "We're building a house and need the excavation and grading. The lot is in ",
+  },
+  {
     id: "pool-dig",
     group: "Something to dig or build",
     label: "We're putting in a pool and need the dig",

@@ -15,7 +15,7 @@ import { yardProblems } from "@/data/yard-problems";
  *
  * Rules, so these stay worth citing:
  *
- * 1. **Few and real.** Eight pages, each a question people ask before they
+ * 1. **Few and real.** Nine pages, each a question people ask before they
  *    call. Never a page per town ("land clearing in Folly Beach"): Google
  *    treats those as doorway pages, and they would cost the site more than
  *    they could earn.
@@ -118,6 +118,96 @@ const HGIC = (n: number, title: string, slug: string): GuideSource => ({
 });
 
 export const guides: Guide[] = [
+  {
+    // The question behind it is the one Google's AI Mode answered without us on
+    // 2026-12-23: "who does excavation and grading in Charleston SC for a new
+    // home build?" No price: Josiah hasn't given one for this work.
+    slug: "excavation-for-a-new-home",
+    short: "Excavation for a new home",
+    question: "What excavation and grading does a new home need?",
+    title: "Excavation & Grading for a New Home, Charleston | Firm Foundation",
+    description:
+      "Who does the excavation and grading for a new house around Charleston and Mount Pleasant, the order it happens in, the rules on fill and permits, and what moves the price.",
+    keywords:
+      "excavation for new home Charleston SC, who does grading for a new house, new home site prep Charleston, house pad Mount Pleasant SC, lot grading new construction, fill dirt for house pad, cost to excavate and grade a lot",
+    answer:
+      "An excavation company does it, working to the builder's plans. The house footprint gets cleared and stripped, the ground is cut or filled to grade, the extra dirt is hauled off, and once the house is up the lot is graded so water runs away from it. The price depends mostly on how much dirt has to move.",
+    serviceSlug: "excavation",
+    problemId: "new-home",
+    plate: "grading",
+    sections: [
+      {
+        heading: "Who does what",
+        bullets: [
+          "The builder or engineer sets the plan: where the house sits, how high the finished floor is, and which way the lot drains.",
+          "The excavation company clears the footprint, cuts and fills to those numbers, and gets the extra dirt off the property.",
+          "Once the house is up, the same machine comes back for the drain trenches, the driveway and the final grade.",
+        ],
+        service: { slug: "excavation", label: "Our excavation, site prep and grading" },
+      },
+      {
+        heading: "The order it happens in",
+        steps: [
+          "Walk the lot with the site plan: what stays, how trucks get in, and where the dirt will go.",
+          "Permits in hand, and the silt fence and stone entrance in place where they're required.",
+          "Public utility lines marked through SC811.",
+          "Trees and stumps out of the footprint, then the topsoil. For a slab, the code wants all vegetation and topsoil gone from inside the foundation walls.",
+          "Cut and fill to the grade on the plans, with the fill compacted as it goes in.",
+          "After the house is up: trenches, backfill, the driveway and the final grade.",
+        ],
+        see: "clearing-a-lot-in-mount-pleasant",
+      },
+      {
+        heading: "Fill under a house isn't the same as fill in a yard",
+        paragraphs: [
+          "In a yard, fill has to drain and hold a lawn. Under a house it holds up the house, so the residential code says fill that supports a footing or foundation has to be designed, installed and tested to accepted engineering practice.",
+          "Under a slab, the fill has to be clean and compacted, and no deeper than 24 inches of clean sand or gravel, or 8 inches of earth, unless the building department approves more. If your lot needs to come up further than that, the engineer decides what goes in and how it gets tested, and the excavation company places it to that spec.",
+          "The house also has to end up above the street. On a graded lot, the top of the foundation goes at least 12 inches, plus 2 percent, above the gutter or drain the lot empties to. The building official can approve another height if the water still gets away from the house.",
+        ],
+      },
+      { kind: "faq", question: "How much should the yard slope away from the house?" },
+      {
+        heading: "Local rules before the ground is opened",
+        bullets: [
+          "Mount Pleasant: a new house needs the Town's stormwater management and tree preservation permit before the lot is cleared or graded. The drainage plan has to show how much fill is going in, in feet above the existing grade.",
+          "City of Charleston: on single-family sites under an acre, silt fence or a berm goes around the whole boundary before the ground is disturbed. There can be two entrances at most, laid with washed stone at least 6 inches deep, and dirt tracked onto the street gets cleaned up daily.",
+          "Unincorporated Charleston County: disturbing more than 5,000 square feet takes a stormwater permit, and you need it to get the building permit.",
+        ],
+        see: "mount-pleasant-tree-permit",
+      },
+      {
+        kind: "priceFactors",
+        heading: "What moves the price",
+        serviceSlug: "excavation",
+        then: [
+          "We don't put a number on this one without seeing it. Two lots the same size can cost very different amounts, because one is close to grade already and the other needs truckloads of fill. Send the site plan or a photo of the lot, and Josiah will come walk it. The quote is free.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        // Read 2026-12-23 in South Carolina's 2021 code and, for the 2024
+        // edition, in Georgia's copy: same rules, but slab fill moves from
+        // R506.2.1 to R506.3.1. icc-nta.org gives the January 1, 2027 date.
+        label:
+          "South Carolina Residential Code R401.2, R401.3, R403.1.7.3 and R506, fill, drainage and foundation height (checked against the 2021 code and the 2024 edition that takes effect January 1, 2027)",
+        url: "https://up.codes/viewer/south_carolina/irc-2021/chapter/4/foundations",
+      },
+      MP_SINGLE_FAMILY,
+      {
+        label: "City of Charleston, Erosion Protection & Sediment Control Certification (single-family), revised October 2025",
+        url: "https://www.charleston-sc.gov/DocumentCenter/View/40892",
+      },
+      {
+        label: "Charleston County, Stormwater Permitting",
+        url: "https://www.charlestoncounty.gov/departments/public-works/stormwater.php",
+      },
+      SC_811,
+    ],
+    published: "2026-12-23",
+    checked: "2026-12-23",
+    covers: ["Who does the excavation and grading for a new home?"],
+  },
   {
     slug: "french-drain-cost",
     short: "What a French drain costs",
@@ -449,6 +539,7 @@ export const guides: Guide[] = [
           "Clear with a tracked excavator, working around the keeper trees' roots rather than driving over them.",
           "Haul the debris off and knock down the ruts and root holes, so the ground is ready for whatever comes next. Where the ground will stay natural, the brush can be mulched in place instead.",
         ],
+        see: "excavation-for-a-new-home",
         service: { slug: "excavation", label: "Site prep and grading after the clearing" },
       },
     ],

@@ -207,9 +207,9 @@ export const services: Service[] = [
     film: "hero",
     pageTitle: "Excavation & Grading Company, Mount Pleasant & Charleston | Firm Foundation",
     pageDescription:
-      "Family-run excavation company in Mount Pleasant and Charleston, SC: site prep, yard grading, trenching, fill and pool digs with our own Cat 305 CR. Free quotes.",
+      "Family-run excavation company in Mount Pleasant and Charleston, SC: new home site prep, yard grading, trenching and pool digs with our own Cat 305 CR. Free quotes.",
     pageKeywords:
-      "excavation company Mount Pleasant SC, excavation Charleston SC, site prep, yard grading, patio base excavation, building pad, fill dirt Mount Pleasant, trenching, SC811",
+      "excavation company Mount Pleasant SC, excavation Charleston SC, new home site prep, yard grading, patio base excavation, building pad, fill dirt Mount Pleasant, trenching, SC811",
     summary:
       "Firm Foundation is a family-run excavation company in Mount Pleasant, working across greater Charleston. We do site prep, yard grading, trenching, fill and pool digs with our own Cat 305 CR mini excavator, and Josiah is the one running it.",
     description1:
@@ -218,7 +218,7 @@ export const services: Service[] = [
       "This is the work Firm Foundation was built on, and it sits under nearly everything else we do: the base under a patio, the grade under a new bed, the dig for a pool. Josiah grew up running a tractor alongside his Uncle Donnie, and that same dirt work is what we bring to every job today. We locate utilities through SC811 before any digging starts.",
     items: [
       { label: "Yard Grading & Leveling", detail: "Low spots filled and slopes corrected so the yard drains and mows level" },
-      { label: "Site Prep", detail: "Ground cleared, cut and filled to the grade the next trade needs" },
+      { label: "Site Prep", detail: "Ground for a new home, addition or shop cleared, cut and filled to the grade the next trade needs" },
       { label: "Patio & Walkway Bases", detail: "Dug out and compacted so the stone or pavers on top stay where they're set" },
       { label: "Bed & Planting Prep", detail: "Ground cut, shaped and graded before the beds and sod go in" },
       { label: "Trenching", detail: "Trenches for drain lines and conduit, backfilled and packed" },
@@ -235,7 +235,7 @@ export const services: Service[] = [
         {
           name: "Site prep",
           detail:
-            "The footprint gets cleared, the stumps come out, and the ground is cut and filled to the grade the next trade needs. If you're a builder, send the plans and we'll work to them. The spoils are hauled off, so the site is ready for whoever comes next.",
+            "For a new home or an addition, the footprint gets cleared, the stumps come out, and the ground is cut and filled to the grade the next trade needs. If you're a builder, send the plans and we'll work to them. The spoils are hauled off, so the site is ready for whoever comes next.",
         },
         {
           name: "Yard grading",

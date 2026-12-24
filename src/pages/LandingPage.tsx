@@ -56,7 +56,7 @@ const audiences = [
   },
   {
     title: "Builders and remodelers",
-    body: "Site prep, cut and fill, pads and trenching to the grade the next trade needs, with the spoils hauled off.",
+    body: "Site prep for new homes and additions, cut and fill, pads and trenching to the grade the next trade needs, with the spoils hauled off.",
     cta: "Send the plans",
     href: "/contact?service=excavation",
   },

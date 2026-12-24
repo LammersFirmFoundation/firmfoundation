@@ -20,9 +20,9 @@ const GuidesPage = () => (
     <main id="main" className="flex-1 pt-24">
       <SEO
         title="Guides: Costs, Permits & Drainage, Mount Pleasant | Firm Foundation"
-        description="What a French drain or land clearing costs, which permits you need, and more: straight answers for yards in Mount Pleasant and greater Charleston, SC, with sources."
+        description="What a French drain or land clearing costs, what a new home site needs, and which permits apply: straight answers for yards in Mount Pleasant and greater Charleston, SC, with sources."
         canonical="/guides"
-        keywords="French drain cost, land clearing cost Charleston SC, Mount Pleasant tree permit, clearing a lot Mount Pleasant, yard drainage Charleston SC, pool excavation, stump grinding vs removal"
+        keywords="excavation for a new home Charleston SC, French drain cost, land clearing cost Charleston SC, Mount Pleasant tree permit, clearing a lot Mount Pleasant, yard drainage Charleston SC, pool excavation, stump grinding vs removal"
         jsonLd={[
           {
             "@context": "https://schema.org",
