@@ -5,6 +5,9 @@ phone calls and quote requests.
 
 This repo is public. Keep keys, customer details and private business questions out of it.
 
+Before calling a change done, use the `verify` skill. To decide the way the team would, read `docs/PRODUCT.md`,
+`docs/DESIGN.md` and `docs/SECURITY.md`.
+
 ## What Josiah has settled
 
 - Excavation leads, then landscaping, hardscapes, pool and pond prep, and land clearing, the order on his flyer and card.
