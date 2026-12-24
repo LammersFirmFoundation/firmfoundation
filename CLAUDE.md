@@ -8,6 +8,9 @@ So `services.ts` still has two tiers. **`core`**, in this order (2026-11-19): ex
 
 **The brand is Josiah's own badge** (the FF letters under a roofline, an excavator arm, a plant, a brick foundation, "Firm Foundation" in script). Will asked for new logo options on 2026-10-17, then chose to keep Josiah's: "we like the logo that he sent more." Don't redesign it. `src/assets/brand/` holds a vector trace of it: `logo-badge.svg` (the whole badge, footer) and `logo-lockup.svg` (mark beside the script, header), recomposed from the same traced paths. Favicons crop the FF; the 180/192 icons carry the full mark.
 
+**Before saying a change works, use the `verify` skill** (`.claude/skills/verify/SKILL.md`). It mocks the quote form, which is live even from localhost.
+The short versions, for deciding: `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md`. This file has the detail and wins if they differ.
+
 ## Stack
 - **Vite + React 18 + TypeScript strict + Tailwind 3** with a shadcn-style kit in `src/components/ui/`.
 - **`vite-react-ssg`** prerenders every route to static HTML at build time: every route, including `/services/<slug>` for every service and `/guides/<slug>` for every guide, via `getStaticPaths`. This is the whole SEO story — crawlers get full HTML, not an empty `#root`.
