@@ -16,7 +16,7 @@ import { FilmPlayer, FilmScenes, workFilmSchema } from "@/components/WorkFilm";
 import FILM_STILL from "@/assets/work/machine-in-the-woods.jpg";
 import FILM_STILL_SET from "@/assets/work/machine-in-the-woods.jpg?w=640;768;1024;1600&format=webp&quality=68&as=srcset";
 import NotFound from "@/pages/NotFound";
-import { coreServices, findService, type Service } from "@/data/services";
+import { coreServices, findService, type Service, type ServiceNotes } from "@/data/services";
 import { problemsForService } from "@/data/yard-problems";
 import { guideCovering } from "@/data/guides";
 import { BUSINESS, areaServedSchema } from "@/data/business";
@@ -100,6 +100,31 @@ const Options = ({
       </li>
     ))}
   </ul>
+);
+
+/** Depth that belongs to one service only: a heading that holds still beside a ruled list. */
+const NotesSection = ({ notes, variant }: { notes: ServiceNotes; variant: "cream" | "default" }) => (
+  <Section variant={variant}>
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+        <h2 className="font-heading text-title text-foreground text-balance">{notes.title}</h2>
+        <p className="mt-5 max-w-md leading-relaxed text-muted-foreground text-pretty md:text-lg">{notes.intro}</p>
+      </div>
+      <FadeInView delay={0.08} className="min-w-0 lg:col-span-8">
+        <ul className="border-t border-border">
+          {notes.entries.map((entry) => (
+            <li
+              key={entry.name}
+              className="grid grid-cols-1 gap-x-8 gap-y-2.5 border-b border-border py-6 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] md:py-7"
+            >
+              <h3 className="font-heading text-xl leading-tight text-foreground md:text-2xl">{entry.name}</h3>
+              <p className="max-w-[38rem] leading-relaxed text-muted-foreground">{entry.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </FadeInView>
+    </div>
+  </Section>
 );
 
 /**
@@ -322,8 +347,10 @@ const ServiceDetailPage = () => {
                 <span className="hero-line">
                   <span style={{ animationDelay: "40ms" }}>
                     {service.h1 ?? sentenceCase(service.title)} in{" "}
-                    <span className="whitespace-nowrap">Mount Pleasant</span>{" "}
-                    <span className="whitespace-nowrap">&amp; Charleston</span>
+                    <span className="whitespace-nowrap">{service.leadPlace ?? "Mount Pleasant"}</span>{" "}
+                    <span className="whitespace-nowrap">
+                      &amp; {service.leadPlace ? "Mount Pleasant" : "Charleston"}
+                    </span>
                   </span>
                 </span>
               </h1>
@@ -512,31 +539,8 @@ const ServiceDetailPage = () => {
         {/* ── Depth that belongs to this service only ─────────────────────
             The heading holds still beside a ruled list, the same shape as the
             related work at the foot of the page. */}
-        {service.notes && (
-          <Section variant="cream">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-              <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-                <h2 className="font-heading text-title text-foreground text-balance">{service.notes.title}</h2>
-                <p className="mt-5 max-w-md leading-relaxed text-muted-foreground text-pretty md:text-lg">
-                  {service.notes.intro}
-                </p>
-              </div>
-              <FadeInView delay={0.08} className="min-w-0 lg:col-span-8">
-                <ul className="border-t border-border">
-                  {service.notes.entries.map((entry) => (
-                    <li
-                      key={entry.name}
-                      className="grid grid-cols-1 gap-x-8 gap-y-2.5 border-b border-border py-6 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] md:py-7"
-                    >
-                      <h3 className="font-heading text-xl leading-tight text-foreground md:text-2xl">{entry.name}</h3>
-                      <p className="max-w-[38rem] leading-relaxed text-muted-foreground">{entry.detail}</p>
-                    </li>
-                  ))}
-                </ul>
-              </FadeInView>
-            </div>
-          </Section>
-        )}
+        {service.notes && <NotesSection notes={service.notes} variant="cream" />}
+        {service.places && <NotesSection notes={service.places} variant="default" />}
 
         {/* ── Questions ─────────────────────────────────────────────────
             The note sits under the heading here, not beside it: it qualifies

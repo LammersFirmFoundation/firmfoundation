@@ -55,6 +55,8 @@ export type PlateId = "clearing" | "trees" | "grading" | "pools" | "drainage" | 
  */
 export type ServiceTier = "core" | "more";
 
+export type ServiceNotes = { title: string; intro: string; entries: { name: string; detail: string }[] };
+
 export type Service = {
   /** Stable key used for URLs, anchors and schema. Renaming one needs a redirect in vercel.json. */
   slug: string;
@@ -149,7 +151,11 @@ export type Service = {
    * own sake: an entry about a place needs a fact true only of that place,
    * cited beside it, and must not imply a job was done there.
    */
-  notes?: { title: string; intro: string; entries: { name: string; detail: string }[] };
+  notes?: ServiceNotes;
+  /** The same ruled list, about places. The rule above applies: a fact true only there, cited beside it. */
+  places?: ServiceNotes;
+  /** Which of the H1's two places comes first. Mount Pleasant unless set. */
+  leadPlace?: "Charleston";
   /**
    * Slugs of `more` services to add to the page's related list, which is
    * otherwise the core work.
@@ -205,13 +211,13 @@ export const services: Service[] = [
     alt: "Josiah in the cab of Firm Foundation's new Cat 305 CR mini excavator, its arm raised, working among tall pines",
     imageCaption: "Josiah in Firm Foundation's new Cat 305 CR mini excavator.",
     film: "hero",
-    pageTitle: "Excavation & Grading Company, Mount Pleasant & Charleston | Firm Foundation",
+    pageTitle: "Excavation & Grading Company, Charleston & Mount Pleasant | Firm Foundation",
     pageDescription:
-      "Family-run excavation company in Mount Pleasant and Charleston, SC: new home site prep, yard grading, trenching and pool digs with our own Cat 305 CR. Free quotes.",
+      "Family-run excavation company for Charleston, West Ashley, James Island, Johns Island and Mount Pleasant: site prep, grading, trenching and pool digs. Free quotes.",
     pageKeywords:
-      "excavation company Mount Pleasant SC, excavation Charleston SC, new home site prep, yard grading, patio base excavation, building pad, fill dirt Mount Pleasant, trenching, SC811",
+      "excavation company Charleston SC, excavation company Mount Pleasant SC, grading company Charleston SC, excavation West Ashley, excavation James Island, excavation Johns Island, new home site prep, yard grading, patio base excavation, building pad, fill dirt Mount Pleasant, trenching, SC811",
     summary:
-      "Firm Foundation is a family-run excavation company in Mount Pleasant, working across greater Charleston. We do site prep, yard grading, trenching, fill and pool digs with our own Cat 305 CR mini excavator, and Josiah is the one running it.",
+      "Firm Foundation is a family-run excavation company based in Mount Pleasant and working all over Charleston: downtown, West Ashley, James Island, Johns Island and Daniel Island. We do site prep, yard grading, trenching, fill and pool digs with our own Cat 305 CR mini excavator, and Josiah is the one running it.",
     description1:
       "Everything built outside sits on dirt that someone graded, or didn't. A patio on a soft base shifts. A pad that wasn't compacted settles. A driveway without a crown washes out. A yard that falls toward the house puts water against the foundation. Our excavation work is getting that ground right before anything goes on top of it.",
     description2:
@@ -249,6 +255,62 @@ export const services: Service[] = [
         },
       ],
     },
+    // The Charleston half of this page (Will, 2026-12-23: show up for "Charleston
+    // as a whole instead of just Mount Pleasant"). The homepage leads with Mount
+    // Pleasant; this page leads with Charleston. Every rule was read at its
+    // source that day, and none of these entries says a job was done there.
+    leadPlace: "Charleston",
+    places: {
+      title: "Digging in Charleston, place by place",
+      intro:
+        "The dirt work is the same. What changes is who gives the permit, how much fill you can bring in, and where the water is allowed to go.",
+      entries: [
+        {
+          // charleston-sc.gov/DocumentCenter/View/36078 (BAR General Guidelines,
+          // 2024): "Demolition of any building over 50 years of age south of Mt.
+          // Pleasant Street must be reviewed by the BAR. Demolition of any
+          // structure in the Old and Historic District and the Landmark Overlay
+          // District must be reviewed by the BAR."
+          name: "Downtown Charleston",
+          detail:
+            "Check before you knock down an old shed or outbuilding. South of Mount Pleasant Street, the City's Board of Architectural Review has to look at the demolition of any building over 50 years old, and in the Old and Historic District it's any structure at all. Lots are tight too, so the first thing to work out is how a machine gets in.",
+        },
+        {
+          // charleston-sc.gov/2382/Floodplain-Development: "1.25:1 compensatory
+          // storage for fill within portions of the Church Creek Drainage Basin
+          // SFHA." Stormwater manual (View/39854) 3.6.3.1: "Properties in the
+          // drainage basin experience severe flooding because of the topography
+          // and the insufficient stormwater infrastructure."
+          name: "West Ashley",
+          detail:
+            "The Church Creek basin floods because the land is flat and the drainage can't keep up. In parts of its flood zone, fill has to be paid back: for every 4 yards of dirt you bring in, you make room for 5 yards of water somewhere else. Find out if your lot is in it before you order any dirt.",
+        },
+        {
+          // jamesislandsc.us, Revised Supplemental Stormwater Design Standards,
+          // approved September 19, 2024. 1: "Within James Island there are three
+          // governing authorities". 3.2.2: "The slope of fill material outside
+          // the foundation perimeter shall not be greater than 1 ft vertical to
+          // 6 feet horizontal"; projects that "will alter drainage patterns
+          // and/or increase stormwater runoff shall provide a topographic
+          // grading and drainage plan prepared by a licensed design professional".
+          name: "James Island",
+          detail:
+            "Three governments share the island: the Town, the City of Charleston and the County. Your address decides whose rules you follow. In the Town, fill around a house can't slope more than 1 foot up for every 6 feet across, and work that changes how the lot drains needs a grading plan from a licensed designer.",
+        },
+        {
+          // Charleston County Public Works, Special Protection Area Policy #2,
+          // March 22, 2021, for "Unincorporated Charleston County parcels within
+          // West Ashley, James Island, and Johns Island": slopes "shall not be
+          // steeper than 3H:1V"; "3H:1V slopes 1 foot in height or more above
+          // adjoining property lines shall maintain a 5 foot wide vegetated
+          // buffer area for every additional 1 foot of height. (e.g., a 4 foot
+          // embankment would equate to a 15 foot buffer)."
+          name: "Johns Island",
+          detail:
+            "Part of the island is in the City and the rest is unincorporated County. The County has it down as a special protection area because of flooding. Raise your ground above the neighbor's and you may owe a planted strip along the line: a 4 foot bank at the steepest slope allowed needs 15 feet of it.",
+        },
+      ],
+    },
     priceFactors: [
       { label: "How much dirt moves", detail: "The volume cut from the high spots and filled into the low ones." },
       { label: "What comes in", detail: "Fill, stone or topsoil trucked to the site." },
@@ -257,6 +319,11 @@ export const services: Service[] = [
       { label: "The finish", detail: "A rough grade, or a finish grade ready for sod or stone." },
     ],
     faqs: [
+      {
+        question: "Do you do excavation in Charleston, or just Mount Pleasant?",
+        answer:
+          "Both. We're based in Mount Pleasant and we bring the excavator to you: downtown Charleston, West Ashley, James Island, Johns Island, Daniel Island, North Charleston and Folly Beach, and out to Summerville, Goose Creek and Awendaw. We'll go farther for a bigger job. Josiah comes out to look first, and the quote is free.",
+      },
       {
         // Josiah, 2026-11-19: "a Cat 305 CR mini excavator, and it digs down to about 12 ft."
         question: "What machine do you use, and how deep can it dig?",
@@ -861,10 +928,11 @@ export const services: Service[] = [
           // tables." charleston-sc.gov/2636/Church-Creek-Drainage-Basin: "over
           // 10,000 acres located along the western side of the Ashley River.
           // This area has been studied for over 20 years, and its flat
-          // terrain ..."
+          // terrain ..." The manual now says "nearly 5,000 acres" (3.6.3.1), so
+          // no acreage is given.
           name: "Charleston & West Ashley",
           detail:
-            "The City's own stormwater manual describes poorly drained or altered soils and high groundwater. In West Ashley, the Church Creek basin is flat, drains more than 10,000 acres, and has been studied for over 20 years. On ground like that, a few inches of fall decide what will work.",
+            "The City's own stormwater manual describes poorly drained or altered soils and high groundwater. In West Ashley, the Church Creek basin is flat, and the City has been studying its flooding for over 20 years. On ground like that, a few inches of fall decide what will work.",
         },
       ],
     },

@@ -162,6 +162,7 @@ export const guides: Guide[] = [
         paragraphs: [
           "In a yard, fill has to drain and hold a lawn. Under a house it holds up the house, so the residential code says fill that supports a footing or foundation has to be designed, installed and tested to accepted engineering practice.",
           "Under a slab, the fill has to be clean and compacted, and no deeper than 24 inches of clean sand or gravel, or 8 inches of earth, unless the building department approves more. If your lot needs to come up further than that, the engineer decides what goes in and how it gets tested, and the excavation company places it to that spec.",
+          "In a flood zone, a slab may not be allowed at all. The City of Charleston stopped permitting slab-on-grade foundations for new houses there on January 1, 2024, and the Town of James Island did the same a year later. The house gets raised off the ground instead, which usually means less fill.",
           "The house also has to end up above the street. On a graded lot, the top of the foundation goes at least 12 inches, plus 2 percent, above the gutter or drain the lot empties to. The building official can approve another height if the water still gets away from the house.",
         ],
       },
@@ -197,6 +198,14 @@ export const guides: Guide[] = [
       {
         label: "City of Charleston, Erosion Protection & Sediment Control Certification (single-family), revised October 2025",
         url: "https://www.charleston-sc.gov/DocumentCenter/View/40892",
+      },
+      {
+        label: "City of Charleston, slab-on-grade foundations prohibited in the flood zone (Ordinance 2023-071), questions and answers",
+        url: "https://www.charleston-sc.gov/DocumentCenter/View/36257",
+      },
+      {
+        label: "Town of James Island, Revised Supplemental Stormwater Design Standards, September 2024",
+        url: "https://www.jamesislandsc.us/sites/default/files/uploads/stormwater/final-supplemental-stormwater-standards-2024-09-19.pdf",
       },
       {
         label: "Charleston County, Stormwater Permitting",
